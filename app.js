@@ -1,41 +1,38 @@
 {
 const C = window.CFG, HUBS = C.people.map(p => p.github).filter(Boolean), $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const keep = { get(k) { try { return localStorage.getItem('dk-' + k) } catch { return null } }, set(k, v) { try { localStorage.setItem('dk-' + k, v) } catch {} } };
+let busy = false; // открыта игра: свои анимации стоят
 const store = { get(k) { try { return sessionStorage.getItem(k) } catch { return null } }, set(k, v) { try { sessionStorage.setItem(k, v) } catch {} } };
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // ---- тексты. Русские строки разметки берутся из index.html
 const EN = {
-  skip: 'Skip to projects', nWork: 'Projects', nOrder: 'Order', nContact: 'Contact',
+  skip: 'Skip to projects', nWork: 'Projects', nOrder: 'Build an idea', nContact: 'Contact',
   h1: 'Websites, bots, scrapers and games. Built by two.',
-  lead: 'You talk directly to the people who write the code. See what we have made, then message us on Telegram.',
-  cta1: 'Write to us', cta2: 'See projects', hint: 'Tap a digit: two digits, four services',
+  lead: 'You talk directly to the people who write the code. See what we have made, then build your own idea: the figure made of digits rebuilds itself to match.',
+  cta1: 'Build an idea', cta2: 'See projects', hint: 'Tap a digit: two digits, four services',
   work: 'Our projects', list: 'Full list', how: 'How an order works',
-  p1: 'Message', p1t: 'You tell us on Telegram what you need, in your own words.',
+  p1: 'Idea', p1t: 'You build it here, or tell us on Telegram in your own words.',
   p2: 'Plan and price', p2t: 'We reply with what is included, what it costs and the delivery day.',
   p3: 'Working link', p3t: 'We show the project in progress, you try it and tell us what to fix.',
   p4: 'Handover', p4t: 'We launch it and hand you the code with instructions.',
-  order: 'Build your request', q1: 'What are we making?', q2: 'What should it include?', q3: 'When do you need it?',
-  q4: 'Describe the task in your own words', q5: 'Budget, if you have one',
-  sTg: 'Send on Telegram', sMail: 'Send by email', sCopy: 'Copy',
-  fine: 'A request is free and commits you to nothing. This site does not store it: it only leaves from your own messenger or email.',
+  order: 'Build your idea', q1: 'What are we making?', q2: 'Add parts', q3: 'When do you need it?',
+  q4: 'A few words about the task',
+  sTg: 'Send on Telegram', sCopy: 'Copy text', feed: 'In progress now',
+  fine: 'Your Telegram opens with the text ready. This site stores nothing and sends nothing by itself.',
   contact: 'Write to us', tab: 'New tab ↗', close: 'Close',
 };
 const RU = {}; $$('[data-t]').forEach(e => RU[e.dataset.t] = e.textContent);
-if (C.form) { // тексты и кнопки на случай, когда форма включена
-  Object.assign(RU, { lead: 'Вы говорите напрямую с теми, кто пишет код. Посмотрите, что мы уже сделали, и соберите заявку за минуту.', cta1: 'Собрать заявку', p1: 'Заявка', p1t: 'Вы отмечаете, что нужно. Заявка собирается сама, остаётся отправить.' });
-  Object.assign(EN, { lead: 'You talk directly to the people who write the code. See what we have made, then put a request together in a minute.', cta1: 'Build a request', p1: 'Request', p1t: 'You tick what you need. The request writes itself, you just send it.' });
-  $('#order').hidden = false; $('nav [href="#order"]').hidden = false; $('#cta').href = '#order';
-}
 const X = {
-  ru: { wait: 'Игра загружается, это может занять до минуты…', play: 'Запустить', open: 'Открыть ↗', code: 'Код ↗', run: 'Скопировать запуск', lite: 'Это демо, функции с ИИ в нём выключены.', prev: 'Предыдущий проект', next: 'Следующий проект', runOk: 'Команда скопирована. Вставьте её в терминал, нужны Git и Node.js', wip: 'в разработке', kinds: ['Все', 'Игры', 'Приложения', 'Боты и автоматизация'], stat: (n, p, r, d) => [`проектов: ${n}`, `репозиториев: ${r}`, `последний push: ${p}, ${d}`], push: 'обновлён', soon: 'скоро', noSet: 'Контакт пока не указан: его вписывают в config.js', copied: 'Заявка скопирована', noCopy: 'Не получилось скопировать. Выделите текст вручную.', tgCopied: 'Открываем Telegram. Текст также скопирован.', from: 'от',
+  ru: { wait: 'Игра загружается, это может занять до минуты…', play: 'Запустить', open: 'Открыть ↗', code: 'Код ↗', run: 'Скопировать запуск', lite: 'Это демо, функции с ИИ в нём выключены.', prev: 'Предыдущий проект', next: 'Следующий проект', runOk: 'Команда скопирована. Вставьте её в терминал, нужны Git и Node.js', wip: 'в разработке', kinds: ['Все', 'Игры', 'Приложения', 'Боты и автоматизация'], stat: (n, p, r, d) => [`проектов: ${n}`, `репозиториев: ${r}`, `последний push: ${p}, ${d}`], push: 'обновлён', soon: 'скоро', noSet: 'Контакт пока не указан: его вписывают в config.js', copied: 'Текст скопирован', noCopy: 'Не получилось скопировать. Выделите текст вручную.', tgCopied: 'Открываем Telegram. Текст также скопирован.', from: 'от',
     load: 'Загружаем список с GitHub…', dead: 'GitHub сейчас не отвечает, показываем сохранённый список',
-    kType: 'Задача', kIn: 'Внутри', kWhen: 'Срок', kAbout: 'Описание', kBudget: 'Бюджет', hi: 'Здравствуйте! Хочу заказать проект.', none: 'обсудим',
-    help: 'projects   проекты\norder      заявка\ncontact    контакты\ngithub     наш код\n00 01 10 11  услуги\nclear      очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
-  en: { wait: 'The game is loading, it can take up to a minute…', play: 'Launch', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', lite: 'This is a demo, AI features are off here.', prev: 'Previous project', next: 'Next project', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Request copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
+    kType: 'Задача', kIn: 'Внутри', kWhen: 'Срок', kAbout: 'Описание', kBudget: 'Бюджет', hi: 'Здравствуйте! Собрана идея на сайте dvakoda.', sndOn: 'Звук: вкл', sndOff: 'Звук: выкл', win: 'Доступ открыт. Вы думаете в двоичной системе.', lose: a => `Неверно, было ${a}. Доступ закрыт. Ещё раз: hack`, ask: (n, b) => `[${n}/4] сколько будет ${b} в обычных цифрах?`, hackHi: 'Взлом: переведите 4 двоичных числа. Выход: exit', noPlay: 'Что запустить? Например: play rock', cant: 'Этот проект на сайте не запускается, открыл его на полке', none: 'обсудим',
+    help: 'ls            все проекты\nplay rock     запустить проект\nidea          собрать идею\ngit           кто что делает\nhack          мини-игра\nmatrix        дождь из цифр\nsound         звук\n00 01 10 11   услуги\nclear         очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
+  en: { wait: 'The game is loading, it can take up to a minute…', play: 'Launch', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', lite: 'This is a demo, AI features are off here.', prev: 'Previous project', next: 'Next project', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Text copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
     load: 'Loading the list from GitHub…', dead: 'GitHub is not responding, showing a saved list',
-    kType: 'Task', kIn: 'Includes', kWhen: 'Timing', kAbout: 'Details', kBudget: 'Budget', hi: 'Hello! I would like to order a project.', none: 'to discuss',
-    help: 'projects   our work\norder      build a request\ncontact    contacts\ngithub     our code\n00 01 10 11  services\nclear      clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
+    kType: 'Task', kIn: 'Includes', kWhen: 'Timing', kAbout: 'Details', kBudget: 'Budget', hi: 'Hello! I built an idea on the dvakoda website.', sndOn: 'Sound: on', sndOff: 'Sound: off', win: 'Access granted. You think in binary.', lose: a => `Wrong, it was ${a}. Access denied. Again: hack`, ask: (n, b) => `[${n}/4] what is ${b} in ordinary digits?`, hackHi: 'Hack: convert 4 binary numbers. To leave: exit', noPlay: 'Launch what? For example: play rock', cant: 'This project does not run here, it is now on the shelf', none: 'to discuss',
+    help: 'ls            all projects\nplay rock     launch a project\nidea          build an idea\ngit           who is doing what\nhack          mini game\nmatrix        digital rain\nsound         sound\n00 01 10 11   services\nclear         clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
 };
 const S = {
   '00': { id: 'site', ru: ['Сайт', 'Визитка, лендинг или магазин, который одинаково удобен на телефоне и компьютере.', ['Дизайн с нуля', 'Форма заявки', 'Каталог', 'Несколько языков', 'Оплата', 'Админка']],
@@ -60,73 +57,156 @@ const x = () => X[L];
 
 function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 3200) }
 
-// ---- фигура из нулей и единиц: силуэт рисуется на холсте 200x200, пиксели становятся точками в 3D
-const cloud = (() => {
-  const cv = $('#cloud'), g = cv.getContext('2d'), N = innerWidth < 820 ? 1000 : 2000, rnd = Math.random;
-  const draw = {
-    '00': (c, cut) => { c.fillRect(8, 30, 184, 140); cut(); [22, 36, 50].forEach(a => c.fillRect(a, 40, 8, 8)); c.fillRect(8, 56, 184, 5); c.fillRect(24, 76, 78, 48); [76, 94, 112].forEach(b => c.fillRect(118, b, 56, 9)); c.fillRect(24, 140, 150, 12) },
-    '01': (c, cut) => { poly(c, [6, 96, 194, 18, 158, 178, 100, 136, 72, 166, 64, 116]); cut(); poly(c, [66, 116, 166, 46, 84, 126, 76, 152]) },
-    '11': (c, cut) => { c.beginPath(); c.roundRect(14, 48, 172, 84, 42); c.fill(); poly(c, [16, 90, 74, 124, 48, 168, 24, 172, 8, 150]); poly(c, [184, 90, 126, 124, 152, 168, 176, 172, 192, 150]); cut(); c.fillRect(38, 80, 38, 12); c.fillRect(51, 67, 12, 38); [[142, 70], [158, 86], [126, 86], [142, 102]].forEach(([a, b]) => { c.beginPath(); c.arc(a, b, 7, 0, 7); c.fill() }) },
+// ---- звук: выключен, пока человек сам не включит
+const snd = {
+  on: keep.get('snd') === '1', ctx: null,
+  play(f, d = .06, type = 'square', v = .035, to = f) {
+    if (!this.on) return; const c = this.ctx ||= new AudioContext(); if (c.state === 'suspended') c.resume();
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(to, t + d);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d);
+  },
+  bit(b) { this.play(b ? 660 : 440) }, tick() { this.play(1200, .025, 'triangle', .05) }, go() { this.play(180, .35, 'sawtooth', .03, 900) },
+  label() { $('#snd').textContent = this.on ? x().sndOn : x().sndOff; $('#snd').setAttribute('aria-pressed', this.on) },
+  toggle() { this.on = !this.on; keep.set('snd', this.on ? '1' : '0'); this.label(); this.go() },
+};
+$('#snd').onclick = () => snd.toggle();
+const accent = () => getComputedStyle(document.body).getPropertyValue('--c').trim();
+
+// ---- общий слой: цифры слетаются в заголовок, дождь по команде matrix
+const fx = (() => {
+  const cv = $('#fx'), g = cv.getContext('2d'); let jobs = [], raf = 0;
+  function size() { cv.width = innerWidth; cv.height = innerHeight }
+  function frame(t) {
+    g.clearRect(0, 0, cv.width, cv.height); g.font = '14px Mono, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    jobs = jobs.filter(j => j(t)); g.globalAlpha = 1;
+    if (jobs.length) raf = requestAnimationFrame(frame); else { raf = 0; cv.style.display = 'none' }
+  }
+  const add = j => { if (still || busy) return; jobs.push(j); if (!raf) { size(); cv.style.display = 'block'; raf = requestAnimationFrame(frame) } };
+  return {
+    fly(el) {
+      const node = el.firstChild; if (still || !node || node.nodeType !== 3) return;
+      const r0 = el.getBoundingClientRect(), hero = $('#cloud').getBoundingClientRect(), from = hero.bottom > -innerHeight * .4, pts = [], rg = document.createRange();
+      for (let i = 0; i < node.length; i++) {
+        if (node.data[i] === ' ') continue; rg.setStart(node, i); rg.setEnd(node, i + 1); const r = rg.getBoundingClientRect();
+        for (let k = 0; k < 7; k++) pts.push({ x: r.left - r0.left + Math.random() * r.width, y: r.top - r0.top + (.15 + Math.random() * .7) * r.height, sx: from ? hero.left + hero.width * Math.random() : innerWidth * Math.random(), sy: from ? Math.max(-40, hero.top + hero.height * Math.random()) : -30 - Math.random() * 160, d: Math.random() * .35, b: Math.random() < .5 ? '0' : '1' });
+      }
+      const col = accent(); let t0 = 0;
+      add(t => {
+        t0 ||= t; const p = (t - t0) / 950, r = el.getBoundingClientRect(); g.fillStyle = col;
+        for (const q of pts) { const k = Math.max(0, Math.min(1, (p - q.d) / .65)), e = 1 - (1 - k) ** 3; if (!k) continue; g.globalAlpha = k < 1 ? .9 : Math.max(0, .9 - (p - q.d - .65) * 6); g.fillText(q.b, q.sx + (r.left + q.x - q.sx) * e, q.sy + (r.top + q.y - q.sy) * e + Math.sin(k * 3.14) * 40) }
+        return p < 1.15;
+      });
+    },
+    rain(ms = 6000) {
+      const n = Math.ceil(innerWidth / 20), drops = Array.from({ length: n }, () => ({ y: -Math.random() * innerHeight, v: 5 + Math.random() * 9 })), col = accent(); let t0 = 0, last = 0;
+      add(t => {
+        t0 ||= t; const dt = last ? Math.min(20, (t - last) / 16.7) : 1, life = t - t0; last = t; const fade = Math.min(1, (ms - life) / 900, life / 300); g.globalAlpha = Math.max(0, fade * .78); g.fillStyle = '#08090b'; g.fillRect(0, 0, cv.width, cv.height);
+        drops.forEach((d, i) => { d.y += d.v * dt; if (d.y > innerHeight + 280) d.y = -40; for (let k = 0; k < 14; k++) { g.globalAlpha = Math.max(0, fade * (1 - k / 14)); g.fillStyle = k ? col : '#fff'; g.fillText((i * 7 + k + (d.y / 20 | 0)) % 3 ? '1' : '0', i * 20 + 10, d.y - k * 20) } });
+        return life < ms;
+      });
+    },
   };
-  function poly(c, p) { c.beginPath(); for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.fill() }
-  function points(k) {
-    const out = new Float32Array(N * 3);
-    if (k === '10') { // база данных: три диска
-      for (let i = 0; i < N; i++) { const d = i % 3, a = rnd() * 6.283, cap = rnd() < .45, r = cap ? Math.sqrt(rnd()) * .74 : .74; out.set([Math.cos(a) * r, -.62 + d * .46 + (cap ? 0 : rnd() * .32), Math.sin(a) * r], i * 3) }
-      return out;
-    }
-    const o = document.createElement('canvas'); o.width = o.height = 200; const c = o.getContext('2d', { willReadFrequently: true });
-    draw[k](c, () => c.globalCompositeOperation = 'destination-out');
-    const d = c.getImageData(0, 0, 200, 200).data, on = (a, b) => a >= 0 && b >= 0 && a < 200 && b < 200 && d[(b * 200 + a) * 4 + 3] > 120, fill = [], edge = [];
-    for (let b = 0; b < 200; b++) for (let a = 0; a < 200; a++) if (on(a, b)) (on(a - 2, b) && on(a + 2, b) && on(a, b - 2) && on(a, b + 2) ? fill : edge).push([a, b]);
-    for (let i = 0; i < N; i++) { const e = i % 2, s = e ? edge : fill, [a, b] = s[rnd() * s.length | 0]; out.set([(a + rnd() - 100) / 100, (b + rnd() - 100) / 100, e ? rnd() * .3 - .15 : rnd() < .5 ? -.15 : .15], i * 3) }
+})();
+
+// ---- фигуры из нулей и единиц: силуэт рисуется на холсте 200x200, пиксели становятся точками в 3D
+const rnd = Math.random;
+const poly = (c, p) => { c.beginPath(); for (let i = 0; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.fill() };
+const SHAPE = {
+  '00': (c, cut) => { c.fillRect(8, 30, 184, 140); cut(); [22, 36, 50].forEach(a => c.fillRect(a, 40, 8, 8)); c.fillRect(8, 56, 184, 5); c.fillRect(24, 76, 78, 48); [76, 94, 112].forEach(b => c.fillRect(118, b, 56, 9)); c.fillRect(24, 140, 150, 12) },
+  '01': (c, cut) => { poly(c, [6, 96, 194, 18, 158, 178, 100, 136, 72, 166, 64, 116]); cut(); poly(c, [66, 116, 166, 46, 84, 126, 76, 152]) },
+  '11': (c, cut) => { c.beginPath(); c.roundRect(14, 48, 172, 84, 42); c.fill(); poly(c, [16, 90, 74, 124, 48, 168, 24, 172, 8, 150]); poly(c, [184, 90, 126, 124, 152, 168, 176, 172, 192, 150]); cut(); c.fillRect(38, 80, 38, 12); c.fillRect(51, 67, 12, 38); [[142, 70], [158, 86], [126, 86], [142, 102]].forEach(([a, b]) => { c.beginPath(); c.arc(a, b, 7, 0, 7); c.fill() }) },
+};
+const NP = innerWidth < 820 ? 900 : 1800, memo = {};
+function points(k) {
+  if (memo[k]) return memo[k]; const out = memo[k] = new Float32Array(NP * 3);
+  if (k === '10') { // база данных: три диска
+    for (let i = 0; i < NP; i++) { const a = rnd() * 6.283, cap = rnd() < .45, r = cap ? Math.sqrt(rnd()) * .74 : .74; out.set([Math.cos(a) * r, -.62 + i % 3 * .46 + (cap ? 0 : rnd() * .32), Math.sin(a) * r], i * 3) }
     return out;
   }
-  const memo = {}, pos = Float32Array.from({ length: N * 3 }, () => (rnd() - .5) * 5), sp = Float32Array.from({ length: N }, () => .035 + rnd() * .07);
-  let to, key, w = 0, h = 0, dpr = 1, glyph = [], mx = 0, my = 0, rx = 0, ry = 0, px = -999, py = -999, seen = true, raf = 0;
+  const o = document.createElement('canvas'); o.width = o.height = 200; const c = o.getContext('2d', { willReadFrequently: true });
+  SHAPE[k](c, () => c.globalCompositeOperation = 'destination-out');
+  const d = c.getImageData(0, 0, 200, 200).data, on = (a, b) => a >= 0 && b >= 0 && a < 200 && b < 200 && d[(b * 200 + a) * 4 + 3] > 120, fill = [], edge = [];
+  for (let b = 0; b < 200; b++) for (let a = 0; a < 200; a++) if (on(a, b)) (on(a - 2, b) && on(a + 2, b) && on(a, b - 2) && on(a, b + 2) ? fill : edge).push(a, b);
+  for (let i = 0; i < NP; i++) { const e = i % 2, s = e ? edge : fill, q = (rnd() * s.length / 2 | 0) * 2; out.set([(s[q] + rnd() - 100) / 100, (s[q + 1] + rnd() - 100) / 100, e ? rnd() * .3 - .15 : rnd() < .5 ? -.15 : .15], i * 3) }
+  return out;
+}
+// части идеи: шесть простых тел, по одному на вариант
+const PART = [
+  () => { const v = [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]; v[rnd() * 3 | 0] = rnd() < .5 ? -1 : 1; return v.map(n => n * .8) },
+  () => { const a = rnd() * 6.283, z = rnd() * 2 - 1, r = Math.sqrt(1 - z * z); return [Math.cos(a) * r, z, Math.sin(a) * r] },
+  () => { const a = rnd() * 6.283, b = rnd() * 6.283, r = .8 + .3 * Math.cos(b); return [Math.cos(a) * r, Math.sin(a) * r, .3 * Math.sin(b)] },
+  () => { const h = Math.sqrt(rnd()), a = rnd() * 6.283; return [Math.cos(a) * h, h * 1.8 - 1, Math.sin(a) * h] },
+  () => { const t = rnd() * 2 - 1, w = rnd() * .5 - .25, z = rnd() * .5 - .25; return rnd() < .5 ? [t, w, z] : [w, t, z] },
+  () => { const t = rnd() * 2 - 1, s = rnd() < .5 ? 0 : 3.14; return [Math.cos(t * 5 + s) * .7, t, Math.sin(t * 5 + s) * .7] },
+];
+const clouds = [];
+function makeCloud(cv, N) {
+  const g = cv.getContext('2d'), pos = Float32Array.from({ length: N * 3 }, () => (rnd() - .5) * 5), sp = Float32Array.from({ length: N }, () => .035 + rnd() * .07);
+  let to, key, tags = [], w = 0, h = 0, dpr = 1, glyph = [], mx = 0, my = 0, rx = 0, ry = 0, px = -999, py = -999, seen = false, raf = 0, n = N, cost = 0, count = 0, last = 0;
   function sprites() {
-    const col = getComputedStyle(document.body).getPropertyValue('--c').trim();
-    glyph = ['0', '1'].flatMap(t => [col, '#ffffff'].map(f => { const s = document.createElement('canvas'); s.width = s.height = 40; const q = s.getContext('2d'); q.fillStyle = f; q.font = '34px Mono, Consolas, monospace'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, 20, 21); return s }));
+    const col = accent();
+    glyph = ['0', '1'].flatMap(t => [col, '#ffffff'].map(f => { const s = document.createElement('canvas'); s.width = s.height = 32; const q = s.getContext('2d'); q.fillStyle = f; q.font = '27px Mono, Consolas, monospace'; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText(t, 16, 17); return s }));
   }
   function size() { dpr = Math.min(devicePixelRatio || 1, 1.5); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; if (still) frame(0) }
   function frame(t) {
-    raf = 0; if (!to || !w) return;
+    raf = 0; if (!to || !w) return; const t0 = performance.now(), dt = Math.min(40, Math.max(.5, (t - last) / 16.7)), ease = 1 - .94 ** dt; last = t;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    ry += ((still ? .35 : Math.sin(t / 2600) * .45) + mx * .7 - ry) * .06; rx += ((key === '10' ? .42 : .1) + my * .4 - rx) * .06;
-    if (still) { ry = .35; rx = key === '10' ? .42 : .1 }
-    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), S = Math.min(w * .42, h * .46);
-    for (let i = 0, j = 0; i < N; i++, j += 3) {
-      for (let k = 0; k < 3; k++) pos[j + k] = still ? to[j + k] : pos[j + k] + (to[j + k] - pos[j + k]) * sp[i];
+    const tilt = key === '10' ? .42 : .1;
+    if (still) { ry = .35; rx = tilt } else { ry += (Math.sin(t / 2600) * (tags.length ? .3 : .45) + mx * .7 - ry) * ease; rx += (tilt + my * .4 - rx) * ease }
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), S = Math.min(w * .42, h * .46), out = api.spread, far = 1 + out * 2.2, big = w < 500 ? 9 : 12;
+    const proj = (a0, b0, c0) => { const a = a0 * cy + c0 * sy, z0 = c0 * cy - a0 * sy, z = z0 * cx - b0 * sx, f = 3 / Math.max(.6, 3 - z); return [w / 2 + a * S * f * far, h / 2 + (b0 * cx + z0 * sx) * S * f * far, z, f] };
+    if (out < .98) for (let i = 0, j = 0; i < n; i++, j += 3) {
+      if (still) for (let k = 0; k < 3; k++) pos[j + k] = to[j + k]; else { const v = Math.min(1, 1 - (1 - sp[i]) ** dt); pos[j] += (to[j] - pos[j]) * v; pos[j + 1] += (to[j + 1] - pos[j + 1]) * v; pos[j + 2] += (to[j + 2] - pos[j + 2]) * v }
       const a = pos[j] * cy + pos[j + 2] * sy, z0 = pos[j + 2] * cy - pos[j] * sy, b = pos[j + 1] * cx + z0 * sx, z = z0 * cx - pos[j + 1] * sx, f = 3 / Math.max(.6, 3 - z);
-      let X = w / 2 + a * S * f, Y = h / 2 + b * S * f;
+      let X = w / 2 + a * S * f * far, Y = h / 2 + b * S * f * far;
       const dx = X - px, dy = Y - py, q = dx * dx + dy * dy;
-      if (q < 6400) { const m = (80 - Math.sqrt(q)) / 80 * 34 / (Math.sqrt(q) + 1); X += dx * m; Y += dy * m }
-      const s = (w < 500 ? 9 : 12) * f;
-      g.globalAlpha = Math.max(.12, Math.min(1, .5 + z * .75));
-      const bit = (i + (still ? 0 : t / 900 + i * .37 | 0)) & 1;
-      g.drawImage(glyph[bit * 2 + (i % 9 === 0 ? 1 : 0)], X - s / 2, Y - s / 2, s, s);
+      if (q < 6400) { const r = Math.sqrt(q), m = (80 - r) / 80 * 34 / (r + 1); X += dx * m; Y += dy * m }
+      const s = big * f;
+      g.globalAlpha = Math.max(.12, Math.min(1, .5 + z * .75)) * (1 - out);
+      g.drawImage(glyph[((i + (still ? 0 : t / 900 + i * .37 | 0)) & 1) * 2 + (i % 9 === 0 ? 1 : 0)], X - s / 2, Y - s / 2, s, s);
     }
-    if (!still) kick();
+    if (tags.length) {
+      g.globalAlpha = 1; g.font = '13px Mono, Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#eceef1';
+      for (const m of tags) { const [X, Y] = proj(m.x, m.y, 0), half = g.measureText(m.t).width / 2 + 6; g.fillText(m.t, Math.max(half, Math.min(w - half, X)), Math.min(h - 10, Y + S * .24)) }
+    }
+    // слабое устройство: рисуем меньше цифр
+    if (!still) { cost += performance.now() - t0; if (++count === 40) { if (cost / 40 > 7 && n > 500) n = Math.max(500, n * .75 | 0); api.ms = +(cost / 40).toFixed(2); api.n = n; cost = count = 0 } kick() }
   }
-  const kick = () => { if (!raf && seen) raf = requestAnimationFrame(frame) };
+  const kick = () => { if (!raf && seen && !busy && !still) raf = requestAnimationFrame(frame) };
   new ResizeObserver(size).observe(cv);
   new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; kick() }).observe(cv);
-  document.fonts?.load('34px Mono').then(() => { sprites(); if (still) frame(0) }).catch(() => {});
-  addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; px = e.clientX - r.left; py = e.clientY - r.top }, { passive: true });
-  cv.addEventListener('click', () => { if (!still) for (let i = 0; i < pos.length; i++) pos[i] += (rnd() - .5) * 2.4 });
-  return { go(k) { if (key !== k) { key = k; to = memo[k] ||= points(k); sprites() } if (still) frame(0); else kick() } };
-})();
+  document.fonts?.load('27px Mono').then(() => { if (key) sprites(); if (still) frame(0) }).catch(() => {});
+  addEventListener('pointermove', e => { if (!seen) return; const r = cv.getBoundingClientRect(); mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; px = e.clientX - r.left; py = e.clientY - r.top }, { passive: true });
+  cv.addEventListener('click', () => { snd.go(); if (!still) for (let i = 0; i < pos.length; i++) pos[i] += (rnd() - .5) * 2.4 });
+  const api = {
+    spread: 0, ms: 0, n: N, kick,
+    go(k, parts = []) { // parts: [{ i, t }] номер тела и подпись
+      const L = parts.length, id = k + parts.map(p => p.i); if (api.id === id + L) { tags.forEach((m, i) => m.t = parts[i].t); if (still) frame(0); return }
+      const recolor = key !== k; api.id = id + L; key = k; const base = points(k), per = L ? Math.min(110, N * .5 / L | 0) : 0, M = N - per * L, z = L ? .56 : 1;
+      to = new Float32Array(N * 3); for (let j = 0; j < M * 3; j++) to[j] = base[j % base.length] * z;
+      tags = parts.map((p, q) => ({ t: p.t, x: Math.cos(q / L * 6.283 - 1.571) * .98, y: Math.sin(q / L * 6.283 - 1.571) * .8 - .06 }));
+      // точки частей перемешаны по индексу, чтобы на слабом устройстве не пропала целая часть
+      for (let i = M; i < N; i++) { const q = (i - M) % L, m = tags[q], wire = (i - M) % 7 === 0, r = .5 + rnd() * .28, v = wire ? [m.x * r, m.y * r, 0] : PART[parts[q].i % 6]().map((c, d) => c * .155 + [m.x, m.y, 0][d]); to.set(v, i * 3) }
+      if (L) { const idx = Array.from({ length: N }, (_, i) => i); for (let i = N - 1; i > 0; i--) { const r = rnd() * (i + 1) | 0; [idx[i], idx[r]] = [idx[r], idx[i]] } const c = to.slice(); idx.forEach((a, i) => to.set(c.subarray(a * 3, a * 3 + 3), i * 3)) }
+      if (recolor || !glyph.length) sprites(); if (still) frame(0); else kick();
+    },
+  };
+  cv.cloud = api; clouds.push(api); return api;
+}
+const cloud = makeCloud($('#cloud'), NP), lab = makeCloud($('#lab'), innerWidth < 820 ? 800 : 1300);
+addEventListener('scroll', () => { cloud.spread = Math.max(0, Math.min(1, scrollY / ($('.hero').offsetHeight * .75) - .12)) }, { passive: true });
+const rest = on => { busy = on; if (!on) clouds.forEach(c => c.kick()) };
 
-// ---- заголовки «расшифровываются», когда попадают на экран
-function decode(e) {
-  if (still) return; const end = e.textContent, t0 = performance.now(); clearInterval(e._d); e.setAttribute('aria-label', end);
+// ---- заголовки собираются из летящих цифр и «расшифровываются»
+function decode(e, fly) {
+  if (still) return; if (fly) fx.fly(e); const end = e.textContent, t0 = performance.now(); clearInterval(e._d); e.setAttribute('aria-label', end);
   e._d = setInterval(() => {
-    const k = (performance.now() - t0) / 700 * end.length;
+    const k = (performance.now() - t0) / (fly ? 1100 : 700) * end.length;
     if (k >= end.length) { e.textContent = end; return clearInterval(e._d) }
-    e.textContent = [...end].map((c, i) => i < k || c === ' ' ? c : Math.random() < .5 ? '0' : '1').join('');
+    e.textContent = [...end].map((c, i) => i < k || c === ' ' ? c : rnd() < .5 ? '0' : '1').join('');
   }, 40);
 }
-const eye = new IntersectionObserver(l => l.forEach(n => { if (n.isIntersecting) { eye.unobserve(n.target); decode(n.target) } }), { threshold: .6 });
+const eye = new IntersectionObserver(l => l.forEach(n => { if (n.isIntersecting) { eye.unobserve(n.target); decode(n.target, n.target.tagName === 'H2') } }), { threshold: .6 });
 
 // ---- две цифры
 let typing;
@@ -145,7 +225,7 @@ function setBits(b, retype = true) {
   if (retype) type(s.code);
   drawForm();
 }
-[0, 1].forEach(i => $('#b' + i).onclick = () => setBits([...bits].map((v, k) => k === i ? String(1 - v) : v).join('')));
+[0, 1].forEach(i => $('#b' + i).onclick = () => { snd.bit(bits[i] === '0'); setBits([...bits].map((v, k) => k === i ? String(1 - v) : v).join('')) });
 
 // ---- заявка
 const chip = (kind, name, val, label, on) => `<label><input type="${kind}" name="${name}" value="${val}" ${on ? 'checked' : ''}><span>${esc(label)}</span></label>`;
@@ -158,14 +238,13 @@ function drawForm() {
 function brief() {
   const s = S[bits][L], t = x(), r = [[t.kType, s[0]]], o = s[2].filter((_, i) => picks[bits].has(i));
   r.push([t.kIn, o.length ? o.join(', ') : t.none], [t.kWhen, WHEN[L][when]]);
-  if ($('#budget').value.trim()) r.push([t.kBudget, $('#budget').value.trim()]);
   if ($('#about').value.trim()) r.push([t.kAbout, $('#about').value.trim()]);
   return r;
 }
 const plain = () => x().hi + '\n\n' + brief().map(r => r.join(': ')).join('\n');
-function drawBrief() { $('#brief').innerHTML = esc(x().hi) + '\n\n' + brief().map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join('\n') }
+function drawBrief() { lab.go(bits, [...picks[bits]].sort().map(i => ({ i, t: S[bits][L][2][i] }))); $('#brief').innerHTML = esc(x().hi) + '\n\n' + brief().map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join('\n') }
 $('#f').addEventListener('change', e => {
-  const { name, value, checked } = e.target;
+  const { name, value, checked } = e.target; if (name) snd.bit(checked);
   if (name === 'type') { setBits(value); $(`#types [value="${value}"]`).focus({ preventScroll: true }) }
   if (name === 'opt') { picks[bits][checked ? 'add' : 'delete'](+value); drawBrief() }
   if (name === 'when') { when = +value; drawBrief() }
@@ -179,11 +258,6 @@ $$('[data-tg]').forEach(b => b.onclick = () => {
   copy().then(ok => ok && toast(x().tgCopied));
   window.open(`https://t.me/${encodeURIComponent(b.dataset.tg)}?text=${encodeURIComponent(plain())}`, '_blank', 'noopener');
 });
-$('#sendMail').onclick = () => {
-  if (!C.email) return toast(x().noSet);
-  location.href = `mailto:${C.email}?subject=${encodeURIComponent(S[bits][L][0])}&body=${encodeURIComponent(plain())}`;
-};
-
 // ---- проекты и GitHub
 const KINDS = ['all', 'game', 'app', 'auto'];
 let kind = 'all';
@@ -200,32 +274,20 @@ function wire(root, list) {
   root.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(runCmd(list[b.dataset.run])); toast(x().runOk) } catch { toast(x().noCopy) } });
 }
 
-// обложка из нулей и единиц для программ без экрана: рисунок 80x50 становится сеткой знаков
-const ICON = {
-  radar(c) { [21, 14, 7].forEach(r => { c.beginPath(); c.arc(40, 25, r, 0, 7); c.stroke() }); c.beginPath(); c.moveTo(40, 25); c.arc(40, 25, 21, -1.3, -.5); c.fill(); c.fillRect(27, 30, 4, 4); c.fillRect(46, 34, 4, 4) },
-  film(c, cut) { c.fillRect(16, 7, 48, 36); cut(); c.beginPath(); c.moveTo(34, 15); c.lineTo(34, 35); c.lineTo(51, 25); c.fill(); for (let i = 0; i < 5; i++) { c.fillRect(19, 10 + i * 7, 4, 3); c.fillRect(57, 10 + i * 7, 4, 3) } },
-  mail(c, cut) { c.fillRect(15, 9, 50, 33); cut(); c.lineWidth = 3; c.beginPath(); c.moveTo(15, 10); c.lineTo(40, 29); c.lineTo(65, 10); c.stroke() },
-  heart(c) { c.beginPath(); c.moveTo(40, 44); c.bezierCurveTo(4, 22, 18, 0, 40, 14); c.bezierCurveTo(62, 0, 76, 22, 40, 44); c.fill() },
-  robot(c, cut) { c.fillRect(20, 14, 40, 29); c.fillRect(38, 5, 4, 9); c.fillRect(35, 3, 10, 5); c.fillRect(14, 22, 4, 12); c.fillRect(62, 22, 4, 12); cut(); c.fillRect(28, 21, 7, 7); c.fillRect(45, 21, 7, 7); c.fillRect(30, 34, 20, 3) },
-  key(c) { c.lineWidth = 6; c.beginPath(); c.arc(24, 25, 10, 0, 7); c.stroke(); c.fillRect(34, 22, 34, 6); c.fillRect(53, 28, 5, 8); c.fillRect(62, 28, 5, 10) },
-  lens(c) { c.lineWidth = 5; c.beginPath(); c.arc(36, 21, 15, 0, 7); c.stroke(); c.lineWidth = 7; c.beginPath(); c.moveTo(47, 32); c.lineTo(59, 45); c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(29, 21); c.lineTo(34, 27); c.lineTo(43, 15); c.stroke() },
-  eye(c) { c.lineWidth = 4; c.beginPath(); c.moveTo(12, 25); c.quadraticCurveTo(40, -5, 68, 25); c.quadraticCurveTo(40, 55, 12, 25); c.stroke(); c.beginPath(); c.arc(40, 25, 8, 0, 7); c.fill() },
-  code(c) { c.lineWidth = 5; [[30, 12, 15, 25, 30, 38], [50, 12, 65, 25, 50, 38]].forEach(p => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[2], p[3]); c.lineTo(p[4], p[5]); c.stroke() }); c.beginPath(); c.moveTo(44, 9); c.lineTo(36, 41); c.stroke() },
-};
-const arts = {};
-function art(name, col) {
-  const key = (ICON[name] ? name : name = 'code') + col; if (arts[key]) return arts[key];
-  const m = document.createElement('canvas'); m.width = 80; m.height = 50; const c = m.getContext('2d'); c.lineWidth = 2.5; c.lineJoin = 'round';
-  ICON[name](c, () => c.globalCompositeOperation = 'destination-out');
-  const d = c.getImageData(0, 0, 80, 50).data, o = document.createElement('canvas'); o.width = 800; o.height = 500; const g = o.getContext('2d');
-  g.fillStyle = '#0b0d10'; g.fillRect(0, 0, 800, 500); g.font = 'bold 13px Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  for (let y = 0; y < 50; y += 1.25) for (let q = 0; q < 80; q++) { const on = d[((y | 0) * 80 + q) * 4 + 3] > 110; g.fillStyle = on ? col : '#252a31'; g.fillText((q * 7 + y * 13 | 0) % 3 ? '1' : '0', q * 10 + 5, y * 10 + 6) }
-  return arts[key] = o.toDataURL('image/webp', .8);
+// обложка для новых репозиториев, у которых картинки ещё нет: </> из нулей и единиц
+let blank;
+function art(col) {
+  if (blank) return blank; const m = document.createElement('canvas'); m.width = 80; m.height = 50; const c = m.getContext('2d'); c.lineWidth = 5;
+  [[30, 12, 15, 25, 30, 38], [50, 12, 65, 25, 50, 38], [44, 9, 40, 25, 36, 41]].forEach(p => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[2], p[3]); c.lineTo(p[4], p[5]); c.stroke() });
+  const d = c.getImageData(0, 0, 80, 50).data, o = document.createElement('canvas'); o.width = 640; o.height = 400; const g = o.getContext('2d');
+  g.fillStyle = '#0b0d10'; g.fillRect(0, 0, 640, 400); g.font = 'bold 11px Consolas, monospace';
+  for (let y = 0; y < 50; y += 1.25) for (let q = 0; q < 80; q++) { g.fillStyle = d[((y | 0) * 80 + q) * 4 + 3] > 110 ? col : '#252a31'; g.fillText((q * 7 + y * 13 | 0) % 3 ? '1' : '0', q * 8, y * 8 + 10) }
+  return blank = o.toDataURL('image/webp', .8);
 }
 
 // ---- полка с коробками
 const shelf = (() => {
-  const el = $('#shelf'), root = $('#boxes'); let list = [], els = [], pos = 0, aim = 0, raf = 0, shown = -1, sig = '', down = null, moved = 0;
+  const el = $('#shelf'), root = $('#boxes'); let list = [], els = [], pos = 0, aim = 0, raf = 0, shown = -1, was = 0, moving = false, sig = '', down = null, moved = 0;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), top = () => list.length - 1;
   function place() {
     const w = root.firstChild?.offsetWidth || 248;
@@ -238,14 +300,14 @@ const shelf = (() => {
     });
   }
   function info() {
-    const i = clamp(Math.round(aim), 0, top()); if (i === shown || !list[i]) return; shown = i; const p = list[i];
+    const i = clamp(Math.round(aim), 0, top()); if (i === shown || !list[i]) return; if (shown >= 0) snd.tick(); shown = i; const p = list[i];
     el.style.setProperty('--k', TINT[p.kind]);
     els.forEach((e, k) => e.tabIndex = k === i ? 0 : -1);
     $('#now').innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="meta">${esc(meta(p))}</p>${acts(p, i)}`; wire($('#now'), list);
     $('#prev').disabled = i === 0; $('#next').disabled = i === top();
   }
-  function tick() { raf = 0; pos += (aim - pos) * (still ? 1 : .14); if (Math.abs(aim - pos) < .002) pos = aim; place(); if (pos !== aim) kick() }
-  const kick = () => { if (!raf) raf = requestAnimationFrame(tick) };
+  function tick(t) { raf = 0; const dt = Math.min(20, Math.max(.5, (t - was) / 16.7)); was = t; pos += (aim - pos) * (still ? 1 : 1 - .86 ** dt); if (Math.abs(aim - pos) < .002) pos = aim; place(); moving = pos !== aim; if (moving) kick() }
+  const kick = () => { if (!raf) { if (!moving) was = performance.now(); moving = true; raf = requestAnimationFrame(tick) } };
   const go = i => { aim = clamp(i, 0, top()); info(); kick() };
   $('#prev').onclick = () => go(Math.round(aim) - 1); $('#next').onclick = () => go(Math.round(aim) + 1);
   el.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); go(Math.round(aim) + s) } });
@@ -259,7 +321,7 @@ const shelf = (() => {
     if (p.play) play(p); else if (p.url || p.code) window.open(p.url || p.code, '_blank', 'noopener');
   });
   new ResizeObserver(place).observe(el);
-  return { load(l) {
+  return { find(p) { const i = list.indexOf(p); if (i >= 0) go(i); $('#work').scrollIntoView() }, load(l) {
     const s = L + l.map(p => p.id + p.title).join(); list = l; if (s === sig) { shown = -1; return info() }
     const keep = sig.slice(0, 2) !== L || sig === '' ? Math.round(aim) : -1; sig = s;
     root.innerHTML = l.map(p => `<button type="button" class="box" style="--k:${TINT[p.kind]}" aria-label="${esc(p.title)}"><span class="side l"><span>${esc(p.title)}</span><span>${p.id}</span></span><span class="side r"><span>${esc(p.title)}</span><span>${p.id}</span></span><span class="front"><img data-src="${esc(p.pic)}" alt="" draggable="false"><b>${esc(p.title)}</b><small>${esc(p.tech)}</small><em><span>@${esc(p.by)}</span><span>${p.id}</span></em></span></button>`).join('');
@@ -267,21 +329,28 @@ const shelf = (() => {
   } };
 })();
 
+let items = [];
+const ago = d => { const m = (new Date(d) - Date.now()) / 6e4, f = new Intl.RelativeTimeFormat(L, { numeric: 'auto' }); return m > -60 ? f.format(Math.round(m), 'minute') : m > -1440 ? f.format(Math.round(m / 60), 'hour') : f.format(Math.round(m / 1440), 'day') };
+const latest = u => (repos || []).filter(r => r.full_name.startsWith(u + '/')).slice(0, 4);
+function drawFeed() {
+  $('#feed').hidden = !repos?.length;
+  $('#log').innerHTML = C.people.map(p => `<div><h3>@${esc(p.telegram)}</h3>${latest(p.github).map(r => `<a href="${esc(r.html_url)}/commits" target="_blank" rel="noopener"><span>${esc(r.name)}</span><time datetime="${esc(r.pushed_at)}">${esc(ago(r.pushed_at))}</time></a>`).join('')}</div>`).join('');
+}
 function drawWork() {
   const live = Object.fromEntries((repos || []).map(r => [r.full_name, r])), known = new Set(C.projects.map(p => p.repo));
   // пока GitHub не ответил, витрина стоит целиком; после ответа удалённые и скрытые репозитории уходят
   const nick = o => C.people.find(p => p.github === o)?.telegram || o, me = C.people.find(p => p.github !== 'nicksttar').telegram;
   const all = C.projects.filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
   for (const r of repos || []) if (!known.has(r.full_name)) all.push({ title: r.name, text: r.description || '', tech: r.language || '', by: nick(r.full_name.split('/')[0]), r, kind: 'app', code: r.html_url, url: /^https?:/.test(r.homepage || '') ? r.homepage : '' });
-  all.forEach((p, i) => { p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(p.art, TINT[p.kind]) });
+  all.forEach((p, i) => { p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(TINT[p.kind]) });
   const list = all.filter(p => kind === 'all' || p.kind === kind);
   $('#kinds').innerHTML = KINDS.map((k, i) => chip('radio', 'kind', k, x().kinds[i], k === kind)).join('');
   $('#cards').innerHTML = list.map((p, i) => {
-    const im = `<img src="${esc(p.pic)}" alt="" width="800" height="500" loading="lazy">`, to = p.url || p.code;
+    const im = `<img src="${esc(p.pic)}" alt="" width="640" height="400" loading="lazy">`, to = p.url || p.code;
     const pic = p.play ? `<button type="button" class="shot" data-play="${i}" aria-label="${esc(x().play + ': ' + p.title)}">${im}</button>` : to ? `<a class="shot" href="${esc(to)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}">${im}</a>` : `<div class="shot">${im}</div>`;
     return `<article class="card" style="--c:${TINT[p.kind]}">${pic}<div class="info"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="meta">${esc(meta(p))}</p>${acts(p, i)}</div></article>`;
   }).join('');
-  wire($('#cards'), list); shelf.load(list);
+  wire($('#cards'), list); shelf.load(list); items = all; drawFeed();
   $('#stat').innerHTML = (ghState === 'live' && repos[0] ? x().stat(all.length, repos[0].name, repos.length, day(repos[0].pushed_at)) : [x()[ghState]]).map(t => `<span><b>›</b> ${esc(t)}</span>`).join('');
 }
 $('#kinds').addEventListener('change', e => { kind = e.target.value; drawWork(); $(`#kinds [value="${kind}"]`).focus({ preventScroll: true }) });
@@ -289,22 +358,22 @@ function play(p) {
   $('#playT').textContent = p.title; $('#playN').textContent = p.lite ? x().lite : ''; $('#playU').href = p.play;
   const f = document.createElement('iframe'); f.src = p.play; f.title = p.title; f.allow = 'fullscreen; autoplay; gamepad';
   const w = document.createElement('p'); w.textContent = x().wait; f.onload = () => w.remove();
-  $('#frame').replaceChildren(w, f); $('#play').showModal();
+  $('#frame').replaceChildren(w, f); $('#play').showModal(); rest(true); snd.go();
 }
-$('#play').addEventListener('close', () => { if (!$('#play').open) $('#frame').replaceChildren() });
+$('#play').addEventListener('close', () => { if (!$('#play').open) { $('#frame').replaceChildren(); rest(false) } });
 $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 async function loadGit() {
   try {
-    const c = JSON.parse(store.get('gh2') || 'null');
-    if (c && Date.now() - c.t < 6e5 && c.u === HUBS.join()) repos = c.r;
+    const c = JSON.parse(keep.get('gh') || 'null');
+    if (c && Date.now() - c.t < 18e5 && c.u === HUBS.join()) repos = c.r;
     else {
       const got = await Promise.all(HUBS.map(async u => {
         const r = await fetch(`https://api.github.com/users/${encodeURIComponent(u)}/repos?per_page=100&sort=pushed`, { signal: AbortSignal.timeout(9000) });
         if (!r.ok) throw Error(r.status); return r.json();
       }));
       repos = got.flat().filter(r => !r.fork).map(({ name, full_name, description, language, homepage, html_url, pushed_at }) => ({ name, full_name, description, language, homepage, html_url, pushed_at }));
-      store.set('gh2', JSON.stringify({ t: Date.now(), u: HUBS.join(), r: repos }));
+      keep.set('gh', JSON.stringify({ t: Date.now(), u: HUBS.join(), r: repos }));
     }
     repos = repos.filter(r => !C.hide.includes(r.name)).sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
     ghState = 'live';
@@ -321,16 +390,35 @@ function drawLinks() {
 }
 
 // ---- командная строка
-$('#cli').addEventListener('submit', e => {
-  e.preventDefault(); const i = $('#cmd'), c = i.value.trim().toLowerCase(), out = $('#out'); i.value = '';
-  if (!c) return;
-  const go = { projects: '#work', ...(C.form && { order: '#order' }), contact: '#contact' };
-  if (c === 'clear') out.textContent = '';
-  else if (c === 'help') out.textContent = C.form ? x().help : x().help.replace(/order.*\n/, '');
-  else if (S[c]) { setBits(c); out.textContent = S[c][L][0] }
-  else if (go[c]) { out.textContent = x().ok; $(go[c]).scrollIntoView() }
-  else if (c === 'github') { out.textContent = x().ok; window.open('https://github.com/' + HUBS[0], '_blank', 'noopener') }
-  else out.textContent = x().unknown(c);
+let hack = null, past = [], at = 0;
+const ask = () => { hack.a = 5 + (rnd() * 58 | 0); return x().ask(hack.n, hack.a.toString(2)) };
+const CMD = ['help', 'ls', 'play ', 'idea', 'git', 'hack', 'matrix', 'sound', 'contact', 'clear'];
+function run(c) {
+  const [w, ...r] = c.split(/\s+/), arg = r.join(' '), go = id => { $(id).scrollIntoView(); return x().ok };
+  if (hack) {
+    if (c === 'exit') { hack = null; return x().ok }
+    if (+c !== hack.a) { const a = hack.a; hack = null; snd.play(160, .3, 'sawtooth', .04, 60); return x().lose(a) }
+    snd.bit(1); if (++hack.n > 4) { hack = null; fx.rain(5000); return x().win } return ask();
+  }
+  if (S[c]) { setBits(c); return S[c][L][0] }
+  switch (w) {
+    case 'help': return x().help;
+    case 'ls': case 'projects': return items.map(p => p.id + '  ' + p.title + (p.play ? '  ▸' : '')).join('\n');
+    case 'play': { if (!arg) return x().noPlay; const p = items.find(p => [p.title, ...p.ru, ...p.en, p.repo || '', p.id].slice(0).some((s, i) => i !== 2 && i !== 4 && s.toLowerCase().includes(arg))); if (!p) return x().noPlay; if (p.play) { play(p); return x().ok } kind = 'all'; drawWork(); shelf.find(items.find(q => q.id === p.id)); return x().cant }
+    case 'idea': case 'order': return go('#order');
+    case 'contact': return go('#contact');
+    case 'git': case 'github': return (repos || []).slice(0, 6).map(r => `${ago(r.pushed_at)}  ${r.full_name}`).join('\n') || x().dead;
+    case 'matrix': fx.rain(); return x().ok;
+    case 'sound': snd.toggle(); return snd.on ? x().sndOn : x().sndOff;
+    case 'hack': hack = { n: 1 }; return x().hackHi + '\n' + ask();
+    case 'clear': return '';
+  }
+  return x().unknown(c);
+}
+$('#cli').addEventListener('submit', e => { e.preventDefault(); const i = $('#cmd'), c = i.value.trim().toLowerCase(); i.value = ''; if (!c) return; past.push(c); at = past.length; snd.tick(); $('#out').textContent = run(c) });
+$('#cmd').addEventListener('keydown', e => {
+  if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(past.length, at + (e.key === 'ArrowUp' ? -1 : 1))); e.target.value = past[at] || '' }
+  if (e.key === 'Tab' && e.target.value && !e.shiftKey) { const m = CMD.find(c => c.startsWith(e.target.value) && c !== e.target.value); if (m) { e.preventDefault(); e.target.value = m } }
 });
 
 function setLang(l) {
@@ -339,7 +427,7 @@ function setLang(l) {
   $('#lang').textContent = l === 'ru' ? 'EN' : 'RU'; $('#lang').setAttribute('aria-label', l === 'ru' ? 'Switch to English' : 'Переключить на русский');
   document.title = C.name + (l === 'ru' ? ': сайты, боты, парсеры и игры' : ': websites, bots, scrapers and games');
   $('#prev').setAttribute('aria-label', x().prev); $('#next').setAttribute('aria-label', x().next);
-  setBits(bits, false); drawWork(); drawLinks();
+  $('#out').textContent = ''; hack = null; snd.label(); setBits(bits, false); drawWork(); drawLinks();
 }
 $('#lang').onclick = () => setLang(L === 'ru' ? 'en' : 'ru');
 $$('[data-name]').forEach(e => e.textContent = C.name);
