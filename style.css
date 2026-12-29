@@ -1,5 +1,5 @@
 /* JetBrains Mono, SIL Open Font License 1.1. Лежит рядом: Google Fonts не вызываем (DSGVO). */
-@font-face{font-family:Mono;src:url(mono.woff) format("woff");font-display:swap}
+@font-face{font-family:Mono;src:url(mono-2.woff) format("woff");font-display:swap}
 :root{color-scheme:dark;--bg:#08090b;--up:#101216;--ink:#eceef1;--dim:#9aa0aa;--line:#2a2e36;--c:#5aa9ff;--m:Mono,ui-monospace,Consolas,monospace;--g:max(4vw,16px);--e:cubic-bezier(.2,.8,.2,1)}
 body[data-s="00"]{--c:#b9a6ff}body[data-s="01"]{--c:#5aa9ff}body[data-s="10"]{--c:#d4f53c}body[data-s="11"]{--c:#ff7a4d}
 *{box-sizing:border-box;min-width:0}
@@ -32,7 +32,8 @@ nav a:not(.logo){color:var(--dim)}nav a:not(.logo):hover{color:var(--c)}
 .logo{font:21px var(--m);letter-spacing:-.04em;margin-right:auto}
 .logo::after{content:"";width:.55em;height:1.05em;background:var(--c);margin-left:.2em;animation:bl 1.1s steps(1) infinite}
 nav button{border:1px solid var(--line);background:none;padding:0 14px;font-weight:600}
-nav button:hover{border-color:var(--c)}
+nav button:hover,nav select:hover{border-color:var(--c)}
+nav select{font:inherit;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:0;min-height:44px;padding:0 10px;cursor:pointer}
 .main{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;min-height:400px}
 #cloud{position:absolute;right:0;top:0;width:60%;height:100%;cursor:crosshair;touch-action:pan-y}
 .pitch{position:relative;display:grid;gap:22px;justify-items:start;padding-block:32px;pointer-events:none}
@@ -198,7 +199,7 @@ dialog::backdrop{background:#000c}
  .brief{position:static}#lab{height:330px}#log{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:640px){
- nav{gap:0 18px;flex-wrap:wrap}nav .logo{order:-2;margin:0 auto 0 0}nav button{order:-1;padding:0 12px}nav::after{content:"";order:-1;width:100%}
+ nav{gap:0 18px;flex-wrap:wrap}nav .logo{order:-2;margin:0 auto 0 0}nav button,nav select{order:-1;padding:0 10px}nav::after{content:"";order:-1;width:100%}
  #cards,#how ol,.deck,#links{grid-template-columns:minmax(0,1fr)}
  .deck>*,.deck>*+*{border-left:0;padding:16px var(--g)}.deck .now{padding-top:0}
  #shelf{height:350px;--w:196px;--h:268px;--d:36px}#boxes{top:36px}.front b{font-size:18px}

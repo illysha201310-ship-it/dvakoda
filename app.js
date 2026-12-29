@@ -21,18 +21,19 @@ const EN = {
   q4: 'A few words about the task',
   sTg: 'Send on Telegram', sCopy: 'Copy text', sLink: 'Link to this idea', like: 'I want something like this', link: 'Copy link', feed: 'In progress now',
   fine: 'Your Telegram opens with the text ready. This site stores nothing and sends nothing by itself.',
-  contact: 'Write to us', tab: 'New tab ↗', close: 'Close',
+  title: 'websites, bots, scrapers and games', contact: 'Write to us', tab: 'New tab ↗', close: 'Close',
 };
-const RU = {}; $$('[data-t]').forEach(e => RU[e.dataset.t] = e.textContent);
+const RU = { title: 'сайты, боты, парсеры и игры' }; $$('[data-t]').forEach(e => RU[e.dataset.t] = e.textContent);
+const T = { ru: RU, en: EN };
 const X = {
   ru: { wait: 'Игра загружается, это может занять до минуты…', play: 'Запустить', open: 'Открыть ↗', code: 'Код ↗', run: 'Скопировать запуск', lite: 'Это демо, функции с ИИ в нём выключены.', prev: 'Предыдущий проект', next: 'Следующий проект', runOk: 'Команда скопирована. Вставьте её в терминал, нужны Git и Node.js', wip: 'в разработке', kinds: ['Все', 'Игры', 'Приложения', 'Боты и автоматизация'], stat: (n, p, r, d) => [`проектов: ${n}`, `репозиториев: ${r}`, `последний push: ${p}, ${d}`], push: 'обновлён', soon: 'скоро', noSet: 'Контакт пока не указан: его вписывают в config.js', copied: 'Текст скопирован', noCopy: 'Не получилось скопировать. Выделите текст вручную.', tgCopied: 'Открываем Telegram. Текст также скопирован.', from: 'от',
     load: 'Загружаем список с GitHub…', dead: 'GitHub сейчас не отвечает, показываем сохранённый список',
     kType: 'Задача', kIn: 'Внутри', kWhen: 'Срок', kAbout: 'Описание', kBudget: 'Бюджет', hi: 'Здравствуйте! Собрана идея на сайте dvakoda.', sndOn: 'Звук: вкл', sndOff: 'Звук: выкл', win: 'Доступ открыт. Вы думаете в двоичной системе.', lose: a => `Неверно, было ${a}. Доступ закрыт. Ещё раз: hack`, ask: (n, b) => `[${n}/4] сколько будет ${b} в обычных цифрах?`, hackHi: 'Взлом: переведите 4 двоичных числа. Выход: exit', noPlay: 'Что запустить? Например: play rock', cant: 'Этот проект на сайте не запускается, открываю описание', linkOk: 'Ссылка скопирована', ideaOk: 'Ссылка скопирована. Ваше описание в неё не входит.', link: 'Ссылка', about: 'Подробнее', asLike: t => `Хочу что-то похожее на ${t}.`, ph: 'help или say Анна', hey: n => `Привет, ${n}!`, said: u => `Готово, смотрите на фигуру.\nСсылка с этим словом:\n${u}`, noSay: 'Какое слово собрать? Например: say Анна', none: 'обсудим',
-    help: 'ls            все проекты\nplay rock     запустить проект\nopen radar    разбор проекта\nsay Анна      слово из цифр\nidea          собрать идею\ngit           кто что делает\nhack          мини-игра\nmatrix        дождь из цифр\nsound         звук\n00 01 10 11   услуги\nclear         очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
-  en: { wait: 'The game is loading, it can take up to a minute…', play: 'Launch', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', lite: 'This is a demo, AI features are off here.', prev: 'Previous project', next: 'Next project', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Text copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
+    help: 'ls            все проекты\nplay rock     запустить проект\nopen radar    разбор проекта\nsay Анна      слово из цифр\nidea          собрать идею\ngit           кто что делает\nhack          мини-игра\nmatrix        дождь из цифр\nsound         звук\nlang          языки\n00 01 10 11   услуги\nclear         очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
+  en: { wait: 'The game is loading, it can take up to a minute…', play: 'Launch', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', lite: 'This is a demo: AI features are off, the interface is in Russian.', prev: 'Previous project', next: 'Next project', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Text copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
     load: 'Loading the list from GitHub…', dead: 'GitHub is not responding, showing a saved list',
     kType: 'Task', kIn: 'Includes', kWhen: 'Timing', kAbout: 'Details', kBudget: 'Budget', hi: 'Hello! I built an idea on the dvakoda website.', sndOn: 'Sound: on', sndOff: 'Sound: off', win: 'Access granted. You think in binary.', lose: a => `Wrong, it was ${a}. Access denied. Again: hack`, ask: (n, b) => `[${n}/4] what is ${b} in ordinary digits?`, hackHi: 'Hack: convert 4 binary numbers. To leave: exit', noPlay: 'Launch what? For example: play rock', cant: 'This project does not run here, opening its page', linkOk: 'Link copied', ideaOk: 'Link copied. Your description is not part of it.', link: 'Link', about: 'Details', asLike: t => `I want something like ${t}.`, ph: 'help or say Anna', hey: n => `Hello, ${n}!`, said: u => `Done, look at the figure.\nLink with this word:\n${u}`, noSay: 'Which word? For example: say Anna', none: 'to discuss',
-    help: 'ls            all projects\nplay rock     launch a project\nopen radar    about a project\nsay Anna      a word made of digits\nidea          build an idea\ngit           who is doing what\nhack          mini game\nmatrix        digital rain\nsound         sound\n00 01 10 11   services\nclear         clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
+    help: 'ls            all projects\nplay rock     launch a project\nopen radar    about a project\nsay Anna      a word made of digits\nidea          build an idea\ngit           who is doing what\nhack          mini game\nmatrix        digital rain\nsound         sound\nlang          languages\n00 01 10 11   services\nclear         clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
 };
 const S = {
   '00': { id: 'site', ru: ['Сайт', 'Визитка, лендинг или магазин, который одинаково удобен на телефоне и компьютере.', ['Дизайн с нуля', 'Форма заявки', 'Каталог', 'Несколько языков', 'Оплата', 'Админка']],
@@ -50,8 +51,22 @@ const S = {
 };
 const WHEN = { ru: ['Срочно', 'В этом месяце', 'Не горит'], en: ['Urgent', 'This month', 'No rush'] };
 
-let L = (navigator.language || 'ru').match(/^(ru|uk|be|kk)/i) ? 'ru' : 'en', bits = '01', when = 1, repos = null, ghState = 'load';
-const saved = store.get('lang'); if (saved === 'ru' || saved === 'en') L = saved;
+let L = 'ru', bits = '01', when = 1, repos = null, ghState = 'load';
+// языки: ru и en встроены, остальные приходят отдельным файлом lang/xx.js, когда их выбрали
+const NAMES = { ru: 'Русский', en: 'English', de: 'Deutsch', uk: 'Українська', es: 'Español', fr: 'Français', pl: 'Polski', tr: 'Türkçe' };
+window.addLang = (l, d) => {
+  T[l] = { ...EN, ...d.t }; X[l] = { ...X.en, ...d.x }; WHEN[l] = d.when; for (const k in S) S[k][l] = d.s[k];
+  C.projects.forEach(p => { const v = d.p[p.slug]; if (v) { p[l] = [v[0] || p.en[0], v[1]]; p.why[l] = [v[2], v.slice(3)] } });
+};
+const ensure = l => T[l] ? Promise.resolve(l) : new Promise(ok => {
+  const s = document.createElement('script'); s.src = `lang/${l}.js?v=1`; s.onload = () => ok(T[l] ? l : 'en'); s.onerror = () => ok('en'); document.head.append(s);
+});
+function guess() {
+  const q = new URLSearchParams(location.search).get('lang'), k = keep.get('lang');
+  if (Object.hasOwn(NAMES, q || '')) return q; if (C.langs.includes(k)) return k;
+  for (const n of navigator.languages || []) { const l = n.slice(0, 2).toLowerCase(); if (C.langs.includes(l)) return l; if (l === 'be' || l === 'kk') return 'ru' }
+  return 'en';
+}
 const picks = { '00': new Set(), '01': new Set(), '10': new Set(), '11': new Set() };
 const x = () => X[L];
 
@@ -244,8 +259,8 @@ function brief() {
   if ($('#about').value.trim()) r.push([t.kAbout, $('#about').value.trim()]);
   return r;
 }
-const here = h => location.origin + location.pathname + h;
-const ideaUrl = () => here(`#idea=${bits}.${[...picks[bits]].sort().join('-')}.${when}`);
+const here = (h, own) => location.origin + location.pathname + (!own && /[?&]lang=/.test(location.search) ? '?lang=' + L : '') + h;
+const ideaUrl = () => here(`#idea=${bits}.${[...picks[bits]].sort().join('-')}.${when}`, true); // без языка: каждый откроет идею на своём
 const plain = () => x().hi + '\n\n' + [...brief(), [x().link, ideaUrl()]].map(r => r.join(': ')).join('\n');
 const clip = async (t, ok) => { try { await navigator.clipboard.writeText(t); toast(ok) } catch { toast(x().noCopy) } };
 $('#share').onclick = () => clip(ideaUrl(), x().ideaOk);
@@ -268,7 +283,7 @@ $$('[data-tg]').forEach(b => b.onclick = () => {
 // ---- проекты и GitHub
 const KINDS = ['all', 'game', 'app', 'auto'];
 let kind = 'all';
-const day = d => new Date(d).toLocaleDateString(L === 'ru' ? 'ru-RU' : 'en-GB');
+const day = d => new Date(d).toLocaleDateString(L === 'en' ? 'en-GB' : L);
 function runCmd(p) {
   const c = `git clone https://github.com/${p.repo}.git && cd ${p.repo.split('/')[1]} && ${p.run}`;
   return /Win/i.test(navigator.userAgent) ? `cmd /c "${c}"` : c;
@@ -348,7 +363,7 @@ function drawWork() {
   const live = Object.fromEntries((repos || []).map(r => [r.full_name, r])), known = new Set(C.projects.map(p => p.repo));
   // пока GitHub не ответил, витрина стоит целиком; после ответа удалённые и скрытые репозитории уходят
   const nick = o => C.people.find(p => p.github === o)?.telegram || o, me = C.people.find(p => p.github !== 'nicksttar').telegram;
-  const all = C.projects.filter(p => !p.off).filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
+  const all = C.projects.filter(p => !p.off).filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: (p[L] || p.en)[0], text: (p[L] || p.en)[1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
   for (const r of repos || []) if (!known.has(r.full_name)) all.push({ title: r.name, text: r.description || '', tech: r.language || '', by: nick(r.full_name.split('/')[0]), r, kind: 'app', code: r.html_url, url: /^https?:/.test(r.homepage || '') ? r.homepage : '' });
   all.forEach((p, i) => { p.slug ||= p.title.toLowerCase(); p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(TINT[p.kind]) });
   const list = all.filter(p => kind === 'all' || p.kind === kind);
@@ -372,7 +387,7 @@ const morph = (a, b, fn) => {
 };
 const inView = e => { if (!e?.isConnected) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight };
 function fillCase(p) {
-  cur = p; const w = p.why?.[L], c = $('#case'); c.style.setProperty('--c', TINT[p.kind]);
+  cur = p; const w = p.why?.[L] || p.why?.en, c = $('#case'); c.style.setProperty('--c', TINT[p.kind]);
   $('#caseM').textContent = meta(p); $('#caseT').textContent = p.title; $('#caseP').textContent = p.text; $('#caseI').src = p.pic;
   $('#caseW').textContent = w ? w[0] : ''; $('#caseF').innerHTML = w ? w[1].map(t => `<li>${esc(t)}</li>`).join('') : '';
   $('#caseA').innerHTML = acts(p, 0, true); wire($('#caseA'), [p]);
@@ -430,7 +445,7 @@ function drawLinks() {
 // ---- командная строка
 let hack = null, past = [], at = 0;
 const ask = () => { hack.a = 5 + (rnd() * 58 | 0); return x().ask(hack.n, hack.a.toString(2)) };
-const CMD = ['help', 'ls', 'play ', 'open ', 'say ', 'idea', 'git', 'hack', 'matrix', 'sound', 'contact', 'clear'];
+const CMD = ['help', 'ls', 'play ', 'open ', 'say ', 'idea', 'git', 'hack', 'matrix', 'sound', 'lang ', 'contact', 'clear'];
 function run(c) {
   const [w, ...r] = c.split(/\s+/), arg = r.join(' '), go = id => { $(id).scrollIntoView(); return x().ok };
   if (hack) {
@@ -446,7 +461,8 @@ function run(c) {
       const p = arg && items.find(p => [p.title, p.slug, p.ru?.[0], p.en?.[0], p.repo, p.id].some(s => s?.toLowerCase().includes(arg)));
       if (!p) return x().noPlay; if (w === 'play' && p.play) { play(p); return x().ok } openCase(p); return w === 'open' ? x().ok : x().cant;
     }
-    case 'say': { const t = word(arg); if (!t) return x().noSay; scrollTo({ top: 0 }); cloud.go('=' + t.toUpperCase()); return x().said(here('#hi=' + encodeURIComponent(t))) }
+    case 'lang': { const l = C.langs.find(l => l === arg || NAMES[l].toLowerCase() === arg); if (l) choose(l); return l ? x().ok : C.langs.map(l => `lang ${l}   ${NAMES[l]}`).join('\n') }
+    case 'say': { const t = word(arg); if (!t) return x().noSay; scrollTo({ top: 0 }); cloud.go('=' + t.toLocaleUpperCase(L)); return x().said(here('#hi=' + encodeURIComponent(t))) }
     case 'idea': case 'order': return go('#order');
     case 'contact': return go('#contact');
     case 'git': case 'github': return (repos || []).slice(0, 6).map(r => `${ago(r.pushed_at)}  ${r.full_name}`).join('\n') || x().dead;
@@ -464,10 +480,10 @@ $('#cmd').addEventListener('keydown', e => {
 });
 
 function setLang(l) {
-  L = l; store.set('lang', l); document.documentElement.lang = l;
-  const d = l === 'ru' ? RU : EN; $$('[data-t]').forEach(e => { clearInterval(e._d); e.removeAttribute('aria-label'); e.textContent = d[e.dataset.t] });
-  $('#lang').textContent = l === 'ru' ? 'EN' : 'RU'; $('#lang').setAttribute('aria-label', l === 'ru' ? 'Switch to English' : 'Переключить на русский');
-  document.title = C.name + (l === 'ru' ? ': сайты, боты, парсеры и игры' : ': websites, bots, scrapers and games');
+  L = l; document.documentElement.lang = l;
+  const d = T[l]; $$('[data-t]').forEach(e => { clearInterval(e._d); e.removeAttribute('aria-label'); e.textContent = d[e.dataset.t] });
+  $('#lang').innerHTML = [...new Set([...C.langs, l])].map(k => `<option value="${k}" lang="${k}" ${k === l ? 'selected' : ''}>${NAMES[k]}</option>`).join('');
+  document.title = C.name + ': ' + d.title;
   $('#prev').setAttribute('aria-label', x().prev); $('#next').setAttribute('aria-label', x().next);
   $('#cmd').placeholder = x().ph; $('#out').textContent = ''; hack = null; snd.label(); setBits(bits, false); drawWork(); drawLinks();
 }
@@ -476,15 +492,16 @@ function route() {
   let k, v; try { [k, v] = decodeURIComponent(location.hash.slice(1)).split('=') } catch { return }
   if (!v) return;
   if (k === 'p') openCase(items.find(p => p.slug === v));
-  if (k === 'hi' && word(v)) { cloud.go('=' + word(v).toUpperCase()); $('#out').textContent = x().hey(word(v)) }
+  if (k === 'hi' && word(v)) { cloud.go('=' + word(v).toLocaleUpperCase(L)); $('#out').textContent = x().hey(word(v)) }
   if (k === 'idea') {
     const [b, o, w] = v.split('.'); if (!S[b]) return;
     picks[b] = new Set((o || '').split('-').filter(n => /^[0-5]$/.test(n)).map(Number)); if (WHEN[L][w]) when = +w;
     setBits(b); requestAnimationFrame(() => $('#order').scrollIntoView());
   }
 }
-$('#lang').onclick = () => setLang(L === 'ru' ? 'en' : 'ru');
+const choose = l => ensure(l).then(k => { keep.set('lang', k); setLang(k); history.replaceState(null, '', location.pathname + '?lang=' + k + location.hash) });
+$('#lang').onchange = e => choose(e.target.value);
 $$('[data-name]').forEach(e => e.textContent = C.name);
 if (C.legal) { $('#legalBtn').hidden = false; $('#legalT').textContent = C.legal; $('#legalBtn').onclick = () => $('#legal').showModal() }
-setLang(L); type(S[bits].code); loadGit(); route(); addEventListener('hashchange', route); $$('main h2,footer h2,h1').forEach(e => eye.observe(e));
+ensure(guess()).then(k => { setLang(k); type(S[bits].code); loadGit(); route(); addEventListener('hashchange', route); $$('main h2,footer h2,h1').forEach(e => eye.observe(e)); });
 }
