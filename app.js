@@ -340,7 +340,7 @@ function drawWork() {
   const live = Object.fromEntries((repos || []).map(r => [r.full_name, r])), known = new Set(C.projects.map(p => p.repo));
   // пока GitHub не ответил, витрина стоит целиком; после ответа удалённые и скрытые репозитории уходят
   const nick = o => C.people.find(p => p.github === o)?.telegram || o, me = C.people.find(p => p.github !== 'nicksttar').telegram;
-  const all = C.projects.filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
+  const all = C.projects.filter(p => !p.off).filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
   for (const r of repos || []) if (!known.has(r.full_name)) all.push({ title: r.name, text: r.description || '', tech: r.language || '', by: nick(r.full_name.split('/')[0]), r, kind: 'app', code: r.html_url, url: /^https?:/.test(r.homepage || '') ? r.homepage : '' });
   all.forEach((p, i) => { p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(TINT[p.kind]) });
   const list = all.filter(p => kind === 'all' || p.kind === kind);
@@ -375,7 +375,7 @@ async function loadGit() {
       repos = got.flat().filter(r => !r.fork).map(({ name, full_name, description, language, homepage, html_url, pushed_at }) => ({ name, full_name, description, language, homepage, html_url, pushed_at }));
       keep.set('gh', JSON.stringify({ t: Date.now(), u: HUBS.join(), r: repos }));
     }
-    repos = repos.filter(r => !C.hide.includes(r.name)).sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
+    const off = C.projects.filter(p => p.off).map(p => p.repo); repos = repos.filter(r => !C.hide.includes(r.name) && !off.includes(r.full_name)).sort((a, b) => b.pushed_at.localeCompare(a.pushed_at));
     ghState = 'live';
   } catch { repos = null; ghState = 'dead' }
   drawWork();
