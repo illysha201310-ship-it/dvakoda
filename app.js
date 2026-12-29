@@ -19,7 +19,7 @@ const EN = {
   p4: 'Handover', p4t: 'We launch it and hand you the code with instructions.',
   order: 'Build your idea', q1: 'What are we making?', q2: 'Add parts', q3: 'When do you need it?',
   q4: 'A few words about the task',
-  sTg: 'Send on Telegram', sCopy: 'Copy text', feed: 'In progress now',
+  sTg: 'Send on Telegram', sCopy: 'Copy text', sLink: 'Link to this idea', like: 'I want something like this', link: 'Copy link', feed: 'In progress now',
   fine: 'Your Telegram opens with the text ready. This site stores nothing and sends nothing by itself.',
   contact: 'Write to us', tab: 'New tab ↗', close: 'Close',
 };
@@ -27,12 +27,12 @@ const RU = {}; $$('[data-t]').forEach(e => RU[e.dataset.t] = e.textContent);
 const X = {
   ru: { wait: 'Игра загружается, это может занять до минуты…', play: 'Запустить', open: 'Открыть ↗', code: 'Код ↗', run: 'Скопировать запуск', lite: 'Это демо, функции с ИИ в нём выключены.', prev: 'Предыдущий проект', next: 'Следующий проект', runOk: 'Команда скопирована. Вставьте её в терминал, нужны Git и Node.js', wip: 'в разработке', kinds: ['Все', 'Игры', 'Приложения', 'Боты и автоматизация'], stat: (n, p, r, d) => [`проектов: ${n}`, `репозиториев: ${r}`, `последний push: ${p}, ${d}`], push: 'обновлён', soon: 'скоро', noSet: 'Контакт пока не указан: его вписывают в config.js', copied: 'Текст скопирован', noCopy: 'Не получилось скопировать. Выделите текст вручную.', tgCopied: 'Открываем Telegram. Текст также скопирован.', from: 'от',
     load: 'Загружаем список с GitHub…', dead: 'GitHub сейчас не отвечает, показываем сохранённый список',
-    kType: 'Задача', kIn: 'Внутри', kWhen: 'Срок', kAbout: 'Описание', kBudget: 'Бюджет', hi: 'Здравствуйте! Собрана идея на сайте dvakoda.', sndOn: 'Звук: вкл', sndOff: 'Звук: выкл', win: 'Доступ открыт. Вы думаете в двоичной системе.', lose: a => `Неверно, было ${a}. Доступ закрыт. Ещё раз: hack`, ask: (n, b) => `[${n}/4] сколько будет ${b} в обычных цифрах?`, hackHi: 'Взлом: переведите 4 двоичных числа. Выход: exit', noPlay: 'Что запустить? Например: play rock', cant: 'Этот проект на сайте не запускается, открыл его на полке', none: 'обсудим',
-    help: 'ls            все проекты\nplay rock     запустить проект\nidea          собрать идею\ngit           кто что делает\nhack          мини-игра\nmatrix        дождь из цифр\nsound         звук\n00 01 10 11   услуги\nclear         очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
+    kType: 'Задача', kIn: 'Внутри', kWhen: 'Срок', kAbout: 'Описание', kBudget: 'Бюджет', hi: 'Здравствуйте! Собрана идея на сайте dvakoda.', sndOn: 'Звук: вкл', sndOff: 'Звук: выкл', win: 'Доступ открыт. Вы думаете в двоичной системе.', lose: a => `Неверно, было ${a}. Доступ закрыт. Ещё раз: hack`, ask: (n, b) => `[${n}/4] сколько будет ${b} в обычных цифрах?`, hackHi: 'Взлом: переведите 4 двоичных числа. Выход: exit', noPlay: 'Что запустить? Например: play rock', cant: 'Этот проект на сайте не запускается, открываю описание', linkOk: 'Ссылка скопирована', ideaOk: 'Ссылка скопирована. Ваше описание в неё не входит.', link: 'Ссылка', about: 'Подробнее', asLike: t => `Хочу что-то похожее на ${t}.`, ph: 'help или say Анна', hey: n => `Привет, ${n}!`, said: u => `Готово, смотрите на фигуру.\nСсылка с этим словом:\n${u}`, noSay: 'Какое слово собрать? Например: say Анна', none: 'обсудим',
+    help: 'ls            все проекты\nplay rock     запустить проект\nopen radar    разбор проекта\nsay Анна      слово из цифр\nidea          собрать идею\ngit           кто что делает\nhack          мини-игра\nmatrix        дождь из цифр\nsound         звук\n00 01 10 11   услуги\nclear         очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
   en: { wait: 'The game is loading, it can take up to a minute…', play: 'Launch', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', lite: 'This is a demo, AI features are off here.', prev: 'Previous project', next: 'Next project', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Text copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
     load: 'Loading the list from GitHub…', dead: 'GitHub is not responding, showing a saved list',
-    kType: 'Task', kIn: 'Includes', kWhen: 'Timing', kAbout: 'Details', kBudget: 'Budget', hi: 'Hello! I built an idea on the dvakoda website.', sndOn: 'Sound: on', sndOff: 'Sound: off', win: 'Access granted. You think in binary.', lose: a => `Wrong, it was ${a}. Access denied. Again: hack`, ask: (n, b) => `[${n}/4] what is ${b} in ordinary digits?`, hackHi: 'Hack: convert 4 binary numbers. To leave: exit', noPlay: 'Launch what? For example: play rock', cant: 'This project does not run here, it is now on the shelf', none: 'to discuss',
-    help: 'ls            all projects\nplay rock     launch a project\nidea          build an idea\ngit           who is doing what\nhack          mini game\nmatrix        digital rain\nsound         sound\n00 01 10 11   services\nclear         clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
+    kType: 'Task', kIn: 'Includes', kWhen: 'Timing', kAbout: 'Details', kBudget: 'Budget', hi: 'Hello! I built an idea on the dvakoda website.', sndOn: 'Sound: on', sndOff: 'Sound: off', win: 'Access granted. You think in binary.', lose: a => `Wrong, it was ${a}. Access denied. Again: hack`, ask: (n, b) => `[${n}/4] what is ${b} in ordinary digits?`, hackHi: 'Hack: convert 4 binary numbers. To leave: exit', noPlay: 'Launch what? For example: play rock', cant: 'This project does not run here, opening its page', linkOk: 'Link copied', ideaOk: 'Link copied. Your description is not part of it.', link: 'Link', about: 'Details', asLike: t => `I want something like ${t}.`, ph: 'help or say Anna', hey: n => `Hello, ${n}!`, said: u => `Done, look at the figure.\nLink with this word:\n${u}`, noSay: 'Which word? For example: say Anna', none: 'to discuss',
+    help: 'ls            all projects\nplay rock     launch a project\nopen radar    about a project\nsay Anna      a word made of digits\nidea          build an idea\ngit           who is doing what\nhack          mini game\nmatrix        digital rain\nsound         sound\n00 01 10 11   services\nclear         clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
 };
 const S = {
   '00': { id: 'site', ru: ['Сайт', 'Визитка, лендинг или магазин, который одинаково удобен на телефоне и компьютере.', ['Дизайн с нуля', 'Форма заявки', 'Каталог', 'Несколько языков', 'Оплата', 'Админка']],
@@ -116,6 +116,8 @@ const SHAPE = {
   '01': (c, cut) => { poly(c, [6, 96, 194, 18, 158, 178, 100, 136, 72, 166, 64, 116]); cut(); poly(c, [66, 116, 166, 46, 84, 126, 76, 152]) },
   '11': (c, cut) => { c.beginPath(); c.roundRect(14, 48, 172, 84, 42); c.fill(); poly(c, [16, 90, 74, 124, 48, 168, 24, 172, 8, 150]); poly(c, [184, 90, 126, 124, 152, 168, 176, 172, 192, 150]); cut(); c.fillRect(38, 80, 38, 12); c.fillRect(51, 67, 12, 38); [[142, 70], [158, 86], [126, 86], [142, 102]].forEach(([a, b]) => { c.beginPath(); c.arc(a, b, 7, 0, 7); c.fill() }) },
 };
+// слово: только буквы и цифры, до 10 знаков
+const word = t => (t || '').replace(/[^\p{L}\p{N} !?.-]/gu, '').trim().slice(0, 10);
 const NP = innerWidth < 820 ? 900 : 1800, memo = {};
 function points(k) {
   if (memo[k]) return memo[k]; const out = memo[k] = new Float32Array(NP * 3);
@@ -124,7 +126,8 @@ function points(k) {
     return out;
   }
   const o = document.createElement('canvas'); o.width = o.height = 200; const c = o.getContext('2d', { willReadFrequently: true });
-  SHAPE[k](c, () => c.globalCompositeOperation = 'destination-out');
+  if (k[0] === '=') { c.font = 'bold 100px system-ui, sans-serif'; const z = Math.min(100, 19400 / c.measureText(k.slice(1)).width); c.font = `bold ${z}px system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(k.slice(1), 100, 100) }
+  else SHAPE[k](c, () => c.globalCompositeOperation = 'destination-out');
   const d = c.getImageData(0, 0, 200, 200).data, on = (a, b) => a >= 0 && b >= 0 && a < 200 && b < 200 && d[(b * 200 + a) * 4 + 3] > 120, fill = [], edge = [];
   for (let b = 0; b < 200; b++) for (let a = 0; a < 200; a++) if (on(a, b)) (on(a - 2, b) && on(a + 2, b) && on(a, b - 2) && on(a, b + 2) ? fill : edge).push(a, b);
   for (let i = 0; i < NP; i++) { const e = i % 2, s = e ? edge : fill, q = (rnd() * s.length / 2 | 0) * 2; out.set([(s[q] + rnd() - 100) / 100, (s[q + 1] + rnd() - 100) / 100, e ? rnd() * .3 - .15 : rnd() < .5 ? -.15 : .15], i * 3) }
@@ -151,9 +154,9 @@ function makeCloud(cv, N) {
   function frame(t) {
     raf = 0; if (!to || !w) return; const t0 = performance.now(), dt = Math.min(40, Math.max(.5, (t - last) / 16.7)), ease = 1 - .94 ** dt; last = t;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    const tilt = key === '10' ? .42 : .1;
-    if (still) { ry = .35; rx = tilt } else { ry += (Math.sin(t / 2600) * (tags.length ? .3 : .45) + mx * .7 - ry) * ease; rx += (tilt + my * .4 - rx) * ease }
-    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), S = Math.min(w * .42, h * .46), out = api.spread, far = 1 + out * 2.2, big = w < 500 ? 9 : 12;
+    const txt = key[0] === '=', tilt = key === '10' ? .42 : txt ? 0 : .1;
+    if (still) { ry = .35; rx = tilt } else { ry += (Math.sin(t / 2600) * (txt ? .2 : tags.length ? .3 : .45) + mx * .7 - ry) * ease; rx += (tilt + my * .4 - rx) * ease }
+    const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), S = txt ? w * .41 : Math.min(w * .42, h * .46), out = api.spread, far = 1 + out * 2.2, big = (w < 500 ? 9 : 12) * (txt ? .75 : 1);
     const proj = (a0, b0, c0) => { const a = a0 * cy + c0 * sy, z0 = c0 * cy - a0 * sy, z = z0 * cx - b0 * sx, f = 3 / Math.max(.6, 3 - z); return [w / 2 + a * S * f * far, h / 2 + (b0 * cx + z0 * sx) * S * f * far, z, f] };
     if (out < .98) for (let i = 0, j = 0; i < n; i++, j += 3) {
       if (still) for (let k = 0; k < 3; k++) pos[j + k] = to[j + k]; else { const v = Math.min(1, 1 - (1 - sp[i]) ** dt); pos[j] += (to[j] - pos[j]) * v; pos[j + 1] += (to[j + 1] - pos[j + 1]) * v; pos[j + 2] += (to[j + 2] - pos[j + 2]) * v }
@@ -241,7 +244,11 @@ function brief() {
   if ($('#about').value.trim()) r.push([t.kAbout, $('#about').value.trim()]);
   return r;
 }
-const plain = () => x().hi + '\n\n' + brief().map(r => r.join(': ')).join('\n');
+const here = h => location.origin + location.pathname + h;
+const ideaUrl = () => here(`#idea=${bits}.${[...picks[bits]].sort().join('-')}.${when}`);
+const plain = () => x().hi + '\n\n' + [...brief(), [x().link, ideaUrl()]].map(r => r.join(': ')).join('\n');
+const clip = async (t, ok) => { try { await navigator.clipboard.writeText(t); toast(ok) } catch { toast(x().noCopy) } };
+$('#share').onclick = () => clip(ideaUrl(), x().ideaOk);
 function drawBrief() { lab.go(bits, [...picks[bits]].sort().map(i => ({ i, t: S[bits][L][2][i] }))); $('#brief').innerHTML = esc(x().hi) + '\n\n' + brief().map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join('\n') }
 $('#f').addEventListener('change', e => {
   const { name, value, checked } = e.target; if (name) snd.bit(checked);
@@ -268,8 +275,9 @@ function runCmd(p) {
 }
 const TINT = { game: '#ff7a4d', app: '#5aa9ff', auto: '#d4f53c' };
 const meta = p => [p.tech, '@' + p.by, p.wip ? x().wip : p.r && day(p.r.pushed_at)].filter(Boolean).join(' / ');
-const acts = (p, i) => `<div class="acts">${p.play ? `<button type="button" data-play="${i}">${x().play}</button>` : ''}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${x().open}</a>` : ''}${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">${x().code}</a>` : ''}${p.run ? `<button type="button" data-run="${i}">${x().run}</button>` : ''}</div>`;
+const acts = (p, i, full) => `<div class="acts">${full ? '' : `<button type="button" data-open="${i}">${x().about}</button>`}${p.play ? `<button type="button" data-play="${i}">${x().play}</button>` : ''}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${x().open}</a>` : ''}${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">${x().code}</a>` : ''}${full && p.run ? `<button type="button" data-run="${i}">${x().run}</button>` : ''}</div>`;
 function wire(root, list) {
+  root.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openCase(list[b.dataset.open], b.querySelector('img')));
   root.querySelectorAll('[data-play]').forEach(b => b.onclick = () => play(list[b.dataset.play]));
   root.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(runCmd(list[b.dataset.run])); toast(x().runOk) } catch { toast(x().noCopy) } });
 }
@@ -318,10 +326,10 @@ const shelf = (() => {
   root.addEventListener('click', e => {
     const b = e.target.closest('.box'); if (!b || moved > 6) return; const i = els.indexOf(b), p = list[i];
     if (i !== Math.round(aim)) return go(i);
-    if (p.play) play(p); else if (p.url || p.code) window.open(p.url || p.code, '_blank', 'noopener');
+    openCase(p, b.querySelector('img'));
   });
   new ResizeObserver(place).observe(el);
-  return { find(p) { const i = list.indexOf(p); if (i >= 0) go(i); $('#work').scrollIntoView() }, load(l) {
+  return { load(l) {
     const s = L + l.map(p => p.id + p.title).join(); list = l; if (s === sig) { shown = -1; return info() }
     const keep = sig.slice(0, 2) !== L || sig === '' ? Math.round(aim) : -1; sig = s;
     root.innerHTML = l.map(p => `<button type="button" class="box" style="--k:${TINT[p.kind]}" aria-label="${esc(p.title)}"><span class="side l"><span>${esc(p.title)}</span><span>${p.id}</span></span><span class="side r"><span>${esc(p.title)}</span><span>${p.id}</span></span><span class="front"><img data-src="${esc(p.pic)}" alt="" draggable="false"><b>${esc(p.title)}</b><small>${esc(p.tech)}</small><em><span>@${esc(p.by)}</span><span>${p.id}</span></em></span></button>`).join('');
@@ -342,25 +350,55 @@ function drawWork() {
   const nick = o => C.people.find(p => p.github === o)?.telegram || o, me = C.people.find(p => p.github !== 'nicksttar').telegram;
   const all = C.projects.filter(p => !p.off).filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
   for (const r of repos || []) if (!known.has(r.full_name)) all.push({ title: r.name, text: r.description || '', tech: r.language || '', by: nick(r.full_name.split('/')[0]), r, kind: 'app', code: r.html_url, url: /^https?:/.test(r.homepage || '') ? r.homepage : '' });
-  all.forEach((p, i) => { p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(TINT[p.kind]) });
+  all.forEach((p, i) => { p.slug ||= p.title.toLowerCase(); p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(TINT[p.kind]) });
   const list = all.filter(p => kind === 'all' || p.kind === kind);
   $('#kinds').innerHTML = KINDS.map((k, i) => chip('radio', 'kind', k, x().kinds[i], k === kind)).join('');
   $('#cards').innerHTML = list.map((p, i) => {
-    const im = `<img src="${esc(p.pic)}" alt="" width="640" height="400" loading="lazy">`, to = p.url || p.code;
-    const pic = p.play ? `<button type="button" class="shot" data-play="${i}" aria-label="${esc(x().play + ': ' + p.title)}">${im}</button>` : to ? `<a class="shot" href="${esc(to)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}">${im}</a>` : `<div class="shot">${im}</div>`;
+    const im = `<img src="${esc(p.pic)}" alt="" width="640" height="400" loading="lazy">`;
+    const pic = `<button type="button" class="shot" data-open="${i}" aria-label="${esc(x().about + ': ' + p.title)}">${im}</button>`;
     return `<article class="card" style="--c:${TINT[p.kind]}">${pic}<div class="info"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="meta">${esc(meta(p))}</p>${acts(p, i)}</div></article>`;
   }).join('');
   wire($('#cards'), list); shelf.load(list); items = all; drawFeed();
   $('#stat').innerHTML = (ghState === 'live' && repos[0] ? x().stat(all.length, repos[0].name, repos.length, day(repos[0].pushed_at)) : [x()[ghState]]).map(t => `<span><b>›</b> ${esc(t)}</span>`).join('');
 }
 $('#kinds').addEventListener('change', e => { kind = e.target.value; drawWork(); $(`#kinds [value="${kind}"]`).focus({ preventScroll: true }) });
+// ---- разбор проекта: картинка перелетает из карточки в окно
+let cur = null, from = null;
+const morph = (a, b, fn) => {
+  if (still || !document.startViewTransition || !a) return fn();
+  a.style.viewTransitionName = 'shot';
+  const t = document.startViewTransition(() => { a.style.viewTransitionName = ''; fn(); if (b) b.style.viewTransitionName = 'shot' });
+  t.finished.finally(() => { if (b) b.style.viewTransitionName = '' });
+};
+const inView = e => { if (!e?.isConnected) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight };
+function fillCase(p) {
+  cur = p; const w = p.why?.[L], c = $('#case'); c.style.setProperty('--c', TINT[p.kind]);
+  $('#caseM').textContent = meta(p); $('#caseT').textContent = p.title; $('#caseP').textContent = p.text; $('#caseI').src = p.pic;
+  $('#caseW').textContent = w ? w[0] : ''; $('#caseF').innerHTML = w ? w[1].map(t => `<li>${esc(t)}</li>`).join('') : '';
+  $('#caseA').innerHTML = acts(p, 0, true); wire($('#caseA'), [p]);
+}
+function openCase(p, img) {
+  if (!p || $('#case').open) return; from = img; snd.tick();
+  morph(inView(img) ? img : null, $('#caseI'), () => { fillCase(p); $('#case').showModal(); $('#case').scrollTop = 0; rest(true) });
+  history.replaceState(null, '', '#p=' + encodeURIComponent(p.slug));
+}
+function closeCase() { morph(inView(from) ? $('#caseI') : null, from, () => $('#case').close()) }
+$('#case').addEventListener('close', () => { if ($('#case').open) return; rest(false); if (location.hash.startsWith('#p=')) history.replaceState(null, '', location.pathname + location.search) });
+$('#case').addEventListener('click', e => { if (e.target === e.currentTarget) closeCase() });
+$('#caseX').onclick = closeCase;
+$('#caseL').onclick = () => clip(here('#p=' + encodeURIComponent(cur.slug)), x().linkOk);
+$('#caseO').onclick = () => {
+  const [b, o] = cur.like || ['00', []]; picks[b] = new Set(o); $('#about').value = x().asLike(cur.title);
+  $('#case').close(); setBits(b); $('#order').scrollIntoView();
+};
+
 function play(p) {
   $('#playT').textContent = p.title; $('#playN').textContent = p.lite ? x().lite : ''; $('#playU').href = p.play;
   const f = document.createElement('iframe'); f.src = p.play; f.title = p.title; f.allow = 'fullscreen; autoplay; gamepad';
   const w = document.createElement('p'); w.textContent = x().wait; f.onload = () => w.remove();
   $('#frame').replaceChildren(w, f); $('#play').showModal(); rest(true); snd.go();
 }
-$('#play').addEventListener('close', () => { if (!$('#play').open) { $('#frame').replaceChildren(); rest(false) } });
+$('#play').addEventListener('close', () => { if (!$('#play').open) { $('#frame').replaceChildren(); rest($('#case').open) } });
 $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 async function loadGit() {
@@ -392,7 +430,7 @@ function drawLinks() {
 // ---- командная строка
 let hack = null, past = [], at = 0;
 const ask = () => { hack.a = 5 + (rnd() * 58 | 0); return x().ask(hack.n, hack.a.toString(2)) };
-const CMD = ['help', 'ls', 'play ', 'idea', 'git', 'hack', 'matrix', 'sound', 'contact', 'clear'];
+const CMD = ['help', 'ls', 'play ', 'open ', 'say ', 'idea', 'git', 'hack', 'matrix', 'sound', 'contact', 'clear'];
 function run(c) {
   const [w, ...r] = c.split(/\s+/), arg = r.join(' '), go = id => { $(id).scrollIntoView(); return x().ok };
   if (hack) {
@@ -404,7 +442,11 @@ function run(c) {
   switch (w) {
     case 'help': return x().help;
     case 'ls': case 'projects': return items.map(p => p.id + '  ' + p.title + (p.play ? '  ▸' : '')).join('\n');
-    case 'play': { if (!arg) return x().noPlay; const p = items.find(p => [p.title, ...p.ru, ...p.en, p.repo || '', p.id].slice(0).some((s, i) => i !== 2 && i !== 4 && s.toLowerCase().includes(arg))); if (!p) return x().noPlay; if (p.play) { play(p); return x().ok } kind = 'all'; drawWork(); shelf.find(items.find(q => q.id === p.id)); return x().cant }
+    case 'play': case 'open': {
+      const p = arg && items.find(p => [p.title, p.slug, p.ru?.[0], p.en?.[0], p.repo, p.id].some(s => s?.toLowerCase().includes(arg)));
+      if (!p) return x().noPlay; if (w === 'play' && p.play) { play(p); return x().ok } openCase(p); return w === 'open' ? x().ok : x().cant;
+    }
+    case 'say': { const t = word(arg); if (!t) return x().noSay; scrollTo({ top: 0 }); cloud.go('=' + t.toUpperCase()); return x().said(here('#hi=' + encodeURIComponent(t))) }
     case 'idea': case 'order': return go('#order');
     case 'contact': return go('#contact');
     case 'git': case 'github': return (repos || []).slice(0, 6).map(r => `${ago(r.pushed_at)}  ${r.full_name}`).join('\n') || x().dead;
@@ -415,7 +457,7 @@ function run(c) {
   }
   return x().unknown(c);
 }
-$('#cli').addEventListener('submit', e => { e.preventDefault(); const i = $('#cmd'), c = i.value.trim().toLowerCase(); i.value = ''; if (!c) return; past.push(c); at = past.length; snd.tick(); $('#out').textContent = run(c) });
+$('#cli').addEventListener('submit', e => { e.preventDefault(); const i = $('#cmd'), v = i.value.trim(), c = /^say /i.test(v) ? 'say ' + v.slice(4) : v.toLowerCase(); i.value = ''; if (!c) return; past.push(c); at = past.length; snd.tick(); $('#out').textContent = run(c) });
 $('#cmd').addEventListener('keydown', e => {
   if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); at = Math.max(0, Math.min(past.length, at + (e.key === 'ArrowUp' ? -1 : 1))); e.target.value = past[at] || '' }
   if (e.key === 'Tab' && e.target.value && !e.shiftKey) { const m = CMD.find(c => c.startsWith(e.target.value) && c !== e.target.value); if (m) { e.preventDefault(); e.target.value = m } }
@@ -427,10 +469,22 @@ function setLang(l) {
   $('#lang').textContent = l === 'ru' ? 'EN' : 'RU'; $('#lang').setAttribute('aria-label', l === 'ru' ? 'Switch to English' : 'Переключить на русский');
   document.title = C.name + (l === 'ru' ? ': сайты, боты, парсеры и игры' : ': websites, bots, scrapers and games');
   $('#prev').setAttribute('aria-label', x().prev); $('#next').setAttribute('aria-label', x().next);
-  $('#out').textContent = ''; hack = null; snd.label(); setBits(bits, false); drawWork(); drawLinks();
+  $('#cmd').placeholder = x().ph; $('#out').textContent = ''; hack = null; snd.label(); setBits(bits, false); drawWork(); drawLinks();
+}
+// ссылки: #p=rock разбор, #idea=01.0-2.1 собранная идея, #hi=Анна слово из цифр
+function route() {
+  let k, v; try { [k, v] = decodeURIComponent(location.hash.slice(1)).split('=') } catch { return }
+  if (!v) return;
+  if (k === 'p') openCase(items.find(p => p.slug === v));
+  if (k === 'hi' && word(v)) { cloud.go('=' + word(v).toUpperCase()); $('#out').textContent = x().hey(word(v)) }
+  if (k === 'idea') {
+    const [b, o, w] = v.split('.'); if (!S[b]) return;
+    picks[b] = new Set((o || '').split('-').filter(n => /^[0-5]$/.test(n)).map(Number)); if (WHEN[L][w]) when = +w;
+    setBits(b); requestAnimationFrame(() => $('#order').scrollIntoView());
+  }
 }
 $('#lang').onclick = () => setLang(L === 'ru' ? 'en' : 'ru');
 $$('[data-name]').forEach(e => e.textContent = C.name);
 if (C.legal) { $('#legalBtn').hidden = false; $('#legalT').textContent = C.legal; $('#legalBtn').onclick = () => $('#legal').showModal() }
-setLang(L); type(S[bits].code); loadGit(); $$('h1,h2').forEach(e => eye.observe(e));
+setLang(L); type(S[bits].code); loadGit(); route(); addEventListener('hashchange', route); $$('main h2,footer h2,h1').forEach(e => eye.observe(e));
 }
