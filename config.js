@@ -15,7 +15,7 @@ window.CFG = {
 
   // «От» в евро. null = цена на сайте не показывается
   // Языки в меню, по порядку. Переводы лежат в lang/. Русский и английский встроены в сайт.
-  langs: ['ru', 'en', 'uk', 'es', 'fr', 'pl', 'tr'],
+  langs: ['ru', 'en', 'de', 'uk', 'es', 'fr', 'pl', 'tr'],
   prices: { site: null, bot: null, parser: null, game: null },
 
   // Текст Impressum и политики данных. Пусто = ссылки в подвале нет
