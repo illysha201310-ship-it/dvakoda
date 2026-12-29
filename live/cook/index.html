@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to cook</title>
+<meta name="description" content="Выбери продукты, которые есть дома, и узнай, что из них приготовить.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="icon" href="img/logo-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/logo-180.png">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section class="landing" id="landing" aria-labelledby="hello">
+  <div class="hello">
+    <h1 id="hello"><img src="img/logo.svg" alt="" width="64" height="64">What to cook?</h1>
+    <p class="lead">Покажи, что лежит в холодильнике, и узнай, что из этого приготовить.</p>
+    <ol class="steps" id="steps"></ol>
+    <p class="inside-what">Внутри <b id="count"></b> на плите, в духовке и без готовки, на выбор <b id="goods"></b>. Соль, масло и вода считаются всегда. А если подключить ИИ, он поищет модное блюдо из TikTok.</p>
+    <button class="cook start" id="start" data-sketch="solid"><span>Начать готовить</span></button>
+  </div>
+</section>
+<main class="page" id="page">
+  <header><button class="ai kept" id="kept" data-sketch="box"><span>Сохранённые</span></button><h1><button id="home" title="О проекте">What to cook?</button></h1><button class="ai" id="aiOpen" data-sketch="box"><span>Подключить ИИ</span></button></header>
+  <section class="left" aria-label="Холодильник">
+    <div class="fridge" data-sketch="fridge">
+      <div class="front">
+        <div class="find"><label class="search" data-sketch="box">
+          <span class="sr">Поиск продукта</span>
+          <input id="search" type="search" placeholder="Найти продукт" autocomplete="off" enterkeyhint="done">
+        </label><button class="shut" id="shut" hidden>закрыть</button></div>
+        <div class="cats" id="cats" role="group" aria-label="Категории"></div>
+      </div>
+      <div class="chamber">
+        <div class="inside" data-sketch="inside" id="inside"></div>
+        <button class="door" id="door" data-sketch="door" aria-label="Открыть холодильник"><span>открыть</span></button>
+        <button class="ajar" id="ajar" data-sketch="ajar" aria-label="Закрыть холодильник" title="Закрыть" tabindex="-1"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="right">
+    <div class="table" data-sketch="table">
+      <div class="top" id="table" aria-label="Продукты на столе"></div>
+      <button class="clear" id="clear" hidden>убрать всё</button>
+    </div>
+    <div class="controls">
+      <label class="strict">
+        <input type="checkbox" id="strict">
+        <span class="tick" data-sketch="check"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M5 15 Q10 20 12 25 Q17 11 28 3"/></svg></span>
+        <span>Только эти продукты<small id="hint"></small></span>
+      </label>
+      <div class="go"><button class="cook" id="tiktok" data-sketch="box" title="Модное блюдо из TikTok, найдёт ИИ"><span>Из TikTok</span></button>
+      <button class="cook" id="cook" data-sketch="solid"><span>Что приготовить?</span></button></div>
+    </div>
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<script src="vendor/rough.js"></script>
+<script src="js/products.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/recipes.js"></script>
+<script src="js/recipes-oven.js"></script>
+<script src="js/recipes-stove.js"></script>
+<script src="js/recipes-cold.js"></script>
+<script src="js/match.js"></script>
+<script src="js/share.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>

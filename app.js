@@ -10,7 +10,7 @@ const EN = {
   h1: 'Websites, bots, scrapers and games. Built by two.',
   lead: 'You talk directly to the people who write the code. See what we have made, then message us on Telegram.',
   cta1: 'Write to us', cta2: 'See projects', hint: 'Tap a digit: two digits, four services',
-  work: 'Our projects', how: 'How an order works',
+  work: 'Our projects', list: 'Full list', how: 'How an order works',
   p1: 'Message', p1t: 'You tell us on Telegram what you need, in your own words.',
   p2: 'Plan and price', p2t: 'We reply with what is included, what it costs and the delivery day.',
   p3: 'Working link', p3t: 'We show the project in progress, you try it and tell us what to fix.',
@@ -28,11 +28,11 @@ if (C.form) { // тексты и кнопки на случай, когда фо
   $('#order').hidden = false; $('nav [href="#order"]').hidden = false; $('#cta').href = '#order';
 }
 const X = {
-  ru: { wait: 'Игра загружается, это может занять до минуты…', play: 'Запустить здесь', open: 'Открыть ↗', code: 'Код ↗', run: 'Скопировать запуск', runOk: 'Команда скопирована. Вставьте её в терминал, нужны Git и Node.js', wip: 'в разработке', kinds: ['Все', 'Игры', 'Приложения', 'Боты и автоматизация'], stat: (n, p, r, d) => [`проектов: ${n}`, `репозиториев: ${r}`, `последний push: ${p}, ${d}`], push: 'обновлён', soon: 'скоро', noSet: 'Контакт пока не указан: его вписывают в config.js', copied: 'Заявка скопирована', noCopy: 'Не получилось скопировать. Выделите текст вручную.', tgCopied: 'Открываем Telegram. Текст также скопирован.', from: 'от',
+  ru: { wait: 'Игра загружается, это может занять до минуты…', play: 'Запустить', open: 'Открыть ↗', code: 'Код ↗', run: 'Скопировать запуск', lite: 'Это демо, функции с ИИ в нём выключены.', prev: 'Предыдущий проект', next: 'Следующий проект', runOk: 'Команда скопирована. Вставьте её в терминал, нужны Git и Node.js', wip: 'в разработке', kinds: ['Все', 'Игры', 'Приложения', 'Боты и автоматизация'], stat: (n, p, r, d) => [`проектов: ${n}`, `репозиториев: ${r}`, `последний push: ${p}, ${d}`], push: 'обновлён', soon: 'скоро', noSet: 'Контакт пока не указан: его вписывают в config.js', copied: 'Заявка скопирована', noCopy: 'Не получилось скопировать. Выделите текст вручную.', tgCopied: 'Открываем Telegram. Текст также скопирован.', from: 'от',
     load: 'Загружаем список с GitHub…', dead: 'GitHub сейчас не отвечает, показываем сохранённый список',
     kType: 'Задача', kIn: 'Внутри', kWhen: 'Срок', kAbout: 'Описание', kBudget: 'Бюджет', hi: 'Здравствуйте! Хочу заказать проект.', none: 'обсудим',
     help: 'projects   проекты\norder      заявка\ncontact    контакты\ngithub     наш код\n00 01 10 11  услуги\nclear      очистить', unknown: c => `Нет команды «${c}». Попробуйте help`, ok: 'Открываю…' },
-  en: { wait: 'The game is loading, it can take up to a minute…', play: 'Play it here', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Request copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
+  en: { wait: 'The game is loading, it can take up to a minute…', play: 'Launch', open: 'Open ↗', code: 'Code ↗', run: 'Copy run command', lite: 'This is a demo, AI features are off here.', prev: 'Previous project', next: 'Next project', runOk: 'Command copied. Paste it into a terminal, needs Git and Node.js', wip: 'in development', kinds: ['All', 'Games', 'Apps', 'Bots and automation'], stat: (n, p, r, d) => [`projects: ${n}`, `repositories: ${r}`, `last push: ${p}, ${d}`], push: 'updated', soon: 'coming soon', noSet: 'This contact is not set yet: add it in config.js', copied: 'Request copied', noCopy: 'Could not copy. Please select the text yourself.', tgCopied: 'Opening Telegram. The text is copied too.', from: 'from',
     load: 'Loading the list from GitHub…', dead: 'GitHub is not responding, showing a saved list',
     kType: 'Task', kIn: 'Includes', kWhen: 'Timing', kAbout: 'Details', kBudget: 'Budget', hi: 'Hello! I would like to order a project.', none: 'to discuss',
     help: 'projects   our work\norder      build a request\ncontact    contacts\ngithub     our code\n00 01 10 11  services\nclear      clear', unknown: c => `No command "${c}". Try help`, ok: 'Opening…' },
@@ -192,34 +192,106 @@ function runCmd(p) {
   const c = `git clone https://github.com/${p.repo}.git && cd ${p.repo.split('/')[1]} && ${p.run}`;
   return /Win/i.test(navigator.userAgent) ? `cmd /c "${c}"` : c;
 }
+const TINT = { game: '#ff7a4d', app: '#5aa9ff', auto: '#d4f53c' };
+const meta = p => [p.tech, '@' + p.by, p.wip ? x().wip : p.r && day(p.r.pushed_at)].filter(Boolean).join(' / ');
+const acts = (p, i) => `<div class="acts">${p.play ? `<button type="button" data-play="${i}">${x().play}</button>` : ''}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${x().open}</a>` : ''}${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">${x().code}</a>` : ''}${p.run ? `<button type="button" data-run="${i}">${x().run}</button>` : ''}</div>`;
+function wire(root, list) {
+  root.querySelectorAll('[data-play]').forEach(b => b.onclick = () => play(list[b.dataset.play]));
+  root.querySelectorAll('[data-run]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(runCmd(list[b.dataset.run])); toast(x().runOk) } catch { toast(x().noCopy) } });
+}
+
+// обложка из нулей и единиц для программ без экрана: рисунок 80x50 становится сеткой знаков
+const ICON = {
+  radar(c) { [21, 14, 7].forEach(r => { c.beginPath(); c.arc(40, 25, r, 0, 7); c.stroke() }); c.beginPath(); c.moveTo(40, 25); c.arc(40, 25, 21, -1.3, -.5); c.fill(); c.fillRect(27, 30, 4, 4); c.fillRect(46, 34, 4, 4) },
+  film(c, cut) { c.fillRect(16, 7, 48, 36); cut(); c.beginPath(); c.moveTo(34, 15); c.lineTo(34, 35); c.lineTo(51, 25); c.fill(); for (let i = 0; i < 5; i++) { c.fillRect(19, 10 + i * 7, 4, 3); c.fillRect(57, 10 + i * 7, 4, 3) } },
+  mail(c, cut) { c.fillRect(15, 9, 50, 33); cut(); c.lineWidth = 3; c.beginPath(); c.moveTo(15, 10); c.lineTo(40, 29); c.lineTo(65, 10); c.stroke() },
+  heart(c) { c.beginPath(); c.moveTo(40, 44); c.bezierCurveTo(4, 22, 18, 0, 40, 14); c.bezierCurveTo(62, 0, 76, 22, 40, 44); c.fill() },
+  robot(c, cut) { c.fillRect(20, 14, 40, 29); c.fillRect(38, 5, 4, 9); c.fillRect(35, 3, 10, 5); c.fillRect(14, 22, 4, 12); c.fillRect(62, 22, 4, 12); cut(); c.fillRect(28, 21, 7, 7); c.fillRect(45, 21, 7, 7); c.fillRect(30, 34, 20, 3) },
+  key(c) { c.lineWidth = 6; c.beginPath(); c.arc(24, 25, 10, 0, 7); c.stroke(); c.fillRect(34, 22, 34, 6); c.fillRect(53, 28, 5, 8); c.fillRect(62, 28, 5, 10) },
+  lens(c) { c.lineWidth = 5; c.beginPath(); c.arc(36, 21, 15, 0, 7); c.stroke(); c.lineWidth = 7; c.beginPath(); c.moveTo(47, 32); c.lineTo(59, 45); c.stroke(); c.lineWidth = 4; c.beginPath(); c.moveTo(29, 21); c.lineTo(34, 27); c.lineTo(43, 15); c.stroke() },
+  eye(c) { c.lineWidth = 4; c.beginPath(); c.moveTo(12, 25); c.quadraticCurveTo(40, -5, 68, 25); c.quadraticCurveTo(40, 55, 12, 25); c.stroke(); c.beginPath(); c.arc(40, 25, 8, 0, 7); c.fill() },
+  code(c) { c.lineWidth = 5; [[30, 12, 15, 25, 30, 38], [50, 12, 65, 25, 50, 38]].forEach(p => { c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[2], p[3]); c.lineTo(p[4], p[5]); c.stroke() }); c.beginPath(); c.moveTo(44, 9); c.lineTo(36, 41); c.stroke() },
+};
+const arts = {};
+function art(name, col) {
+  const key = (ICON[name] ? name : name = 'code') + col; if (arts[key]) return arts[key];
+  const m = document.createElement('canvas'); m.width = 80; m.height = 50; const c = m.getContext('2d'); c.lineWidth = 2.5; c.lineJoin = 'round';
+  ICON[name](c, () => c.globalCompositeOperation = 'destination-out');
+  const d = c.getImageData(0, 0, 80, 50).data, o = document.createElement('canvas'); o.width = 800; o.height = 500; const g = o.getContext('2d');
+  g.fillStyle = '#0b0d10'; g.fillRect(0, 0, 800, 500); g.font = 'bold 13px Consolas, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (let y = 0; y < 50; y += 1.25) for (let q = 0; q < 80; q++) { const on = d[((y | 0) * 80 + q) * 4 + 3] > 110; g.fillStyle = on ? col : '#252a31'; g.fillText((q * 7 + y * 13 | 0) % 3 ? '1' : '0', q * 10 + 5, y * 10 + 6) }
+  return arts[key] = o.toDataURL('image/webp', .8);
+}
+
+// ---- полка с коробками
+const shelf = (() => {
+  const el = $('#shelf'), root = $('#boxes'); let list = [], els = [], pos = 0, aim = 0, raf = 0, shown = -1, sig = '', down = null, moved = 0;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), top = () => list.length - 1;
+  function place() {
+    const w = root.firstChild?.offsetWidth || 248;
+    els.forEach((e, i) => {
+      const d = i - pos, a = Math.abs(d), s = Math.sign(d), near = Math.min(a, 1);
+      e.style.visibility = a > 9 ? 'hidden' : 'visible'; if (a > 9) return;
+      const im = e.querySelector('img'); if (!im.src) im.src = im.dataset.src;
+      e.style.transform = `translate3d(${s * (near * w * .86 + Math.max(0, a - 1) * w * .4)}px,0,${-near * 130 - Math.max(0, a - 1) * 26}px) rotateY(${-s * near * 58}deg)`;
+      e.style.opacity = clamp(9 - a, 0, 1);
+    });
+  }
+  function info() {
+    const i = clamp(Math.round(aim), 0, top()); if (i === shown || !list[i]) return; shown = i; const p = list[i];
+    el.style.setProperty('--k', TINT[p.kind]);
+    els.forEach((e, k) => e.tabIndex = k === i ? 0 : -1);
+    $('#now').innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="meta">${esc(meta(p))}</p>${acts(p, i)}`; wire($('#now'), list);
+    $('#prev').disabled = i === 0; $('#next').disabled = i === top();
+  }
+  function tick() { raf = 0; pos += (aim - pos) * (still ? 1 : .14); if (Math.abs(aim - pos) < .002) pos = aim; place(); if (pos !== aim) kick() }
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick) };
+  const go = i => { aim = clamp(i, 0, top()); info(); kick() };
+  $('#prev').onclick = () => go(Math.round(aim) - 1); $('#next').onclick = () => go(Math.round(aim) + 1);
+  el.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); go(Math.round(aim) + s) } });
+  el.addEventListener('pointerdown', e => { if (e.button) return; down = { x: e.clientX, aim }; moved = 0 });
+  addEventListener('pointermove', e => { if (!down) return; const d = e.clientX - down.x; moved = Math.max(moved, Math.abs(d)); if (moved > 6) { el.classList.add('drag'); aim = clamp(down.aim - d / 120, -.3, top() + .3); info(); kick() } });
+  const up = () => { if (!down) return; down = null; el.classList.remove('drag'); go(Math.round(aim)) };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  root.addEventListener('click', e => {
+    const b = e.target.closest('.box'); if (!b || moved > 6) return; const i = els.indexOf(b), p = list[i];
+    if (i !== Math.round(aim)) return go(i);
+    if (p.play) play(p); else if (p.url || p.code) window.open(p.url || p.code, '_blank', 'noopener');
+  });
+  new ResizeObserver(place).observe(el);
+  return { load(l) {
+    const s = L + l.map(p => p.id + p.title).join(); list = l; if (s === sig) { shown = -1; return info() }
+    const keep = sig.slice(0, 2) !== L || sig === '' ? Math.round(aim) : -1; sig = s;
+    root.innerHTML = l.map(p => `<button type="button" class="box" style="--k:${TINT[p.kind]}" aria-label="${esc(p.title)}"><span class="side l"><span>${esc(p.title)}</span><span>${p.id}</span></span><span class="side r"><span>${esc(p.title)}</span><span>${p.id}</span></span><span class="front"><img data-src="${esc(p.pic)}" alt="" draggable="false"><b>${esc(p.title)}</b><small>${esc(p.tech)}</small><em><span>@${esc(p.by)}</span><span>${p.id}</span></em></span></button>`).join('');
+    els = [...root.children]; shown = -1; aim = pos = clamp(keep > 0 ? keep : 4, 0, top()); info(); place();
+  } };
+})();
+
 function drawWork() {
   const live = Object.fromEntries((repos || []).map(r => [r.full_name, r])), known = new Set(C.projects.map(p => p.repo));
   // пока GitHub не ответил, витрина стоит целиком; после ответа удалённые и скрытые репозитории уходят
-  const all = C.projects.filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
-  for (const r of repos || []) if (!known.has(r.full_name)) all.push({ title: r.name, text: r.description || '', tech: r.language || '', r, kind: 'app', code: r.html_url, url: /^https?:/.test(r.homepage || '') ? r.homepage : '' });
+  const nick = o => C.people.find(p => p.github === o)?.telegram || o, me = C.people.find(p => p.github !== 'nicksttar').telegram;
+  const all = C.projects.filter(p => !p.repo || !C.hide.includes(p.repo.split('/')[1]) && (!repos || live[p.repo])).map(p => ({ ...p, title: p[L][0], text: p[L][1], by: p.by || (p.repo ? nick(p.repo.split('/')[0]) : me), r: live[p.repo], code: p.repo && `https://github.com/${p.repo}` }));
+  for (const r of repos || []) if (!known.has(r.full_name)) all.push({ title: r.name, text: r.description || '', tech: r.language || '', by: nick(r.full_name.split('/')[0]), r, kind: 'app', code: r.html_url, url: /^https?:/.test(r.homepage || '') ? r.homepage : '' });
+  all.forEach((p, i) => { p.id = (i + 1).toString(2).padStart(5, '0'); p.pic = p.img || art(p.art, TINT[p.kind]) });
   const list = all.filter(p => kind === 'all' || p.kind === kind);
   $('#kinds').innerHTML = KINDS.map((k, i) => chip('radio', 'kind', k, x().kinds[i], k === kind)).join('');
-  const meta = p => [p.tech, p.wip ? x().wip : p.r && day(p.r.pushed_at)].filter(Boolean).join(' / ');
-  const acts = (p, i) => `<div class="acts">${p.play ? `<button type="button" data-play="${i}">${x().play}</button>` : ''}${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${x().open}</a>` : ''}${p.run ? `<button type="button" data-run="${i}">${x().run}</button>` : ''}${p.code ? `<a href="${esc(p.code)}" target="_blank" rel="noopener">${x().code}</a>` : ''}</div>`;
-  const pic = (p, i) => {
-    const im = `<img src="${esc(p.img)}" alt="${esc(p.title)}" width="960" height="600" ${i > 2 ? 'loading="lazy"' : ''}>`, to = p.url || p.code;
-    return p.play ? `<button type="button" class="shot" data-play="${i}" aria-label="${esc(x().play + ': ' + p.title)}">${im}</button>` : to ? `<a class="shot" href="${esc(to)}" target="_blank" rel="noopener">${im}</a>` : `<div class="shot">${im}</div>`;
-  };
-  $('#cards').className = kind;
-  $('#cards').innerHTML = list.map((p, i) => p.img ? `<article class="card">${pic(p, i)}<div class="info"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="meta">${esc(meta(p))}</p>${acts(p, i)}</div></article>` : '').join('');
-  $('#rows').innerHTML = list.map((p, i) => p.img ? '' : `<article class="row"><div><h3>${esc(p.title)}</h3><p class="meta">${esc(meta(p))}</p></div><p>${esc(p.text)}</p>${acts(p, i)}</article>`).join('');
-  $$('[data-play]').forEach(b => b.onclick = () => play(list[b.dataset.play]));
-  $$('[data-run]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(runCmd(list[b.dataset.run])); toast(x().runOk) } catch { toast(x().noCopy) } });
+  $('#cards').innerHTML = list.map((p, i) => {
+    const im = `<img src="${esc(p.pic)}" alt="" width="800" height="500" loading="lazy">`, to = p.url || p.code;
+    const pic = p.play ? `<button type="button" class="shot" data-play="${i}" aria-label="${esc(x().play + ': ' + p.title)}">${im}</button>` : to ? `<a class="shot" href="${esc(to)}" target="_blank" rel="noopener" aria-label="${esc(p.title)}">${im}</a>` : `<div class="shot">${im}</div>`;
+    return `<article class="card" style="--c:${TINT[p.kind]}">${pic}<div class="info"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p><p class="meta">${esc(meta(p))}</p>${acts(p, i)}</div></article>`;
+  }).join('');
+  wire($('#cards'), list); shelf.load(list);
   $('#stat').innerHTML = (ghState === 'live' && repos[0] ? x().stat(all.length, repos[0].name, repos.length, day(repos[0].pushed_at)) : [x()[ghState]]).map(t => `<span><b>›</b> ${esc(t)}</span>`).join('');
 }
 $('#kinds').addEventListener('change', e => { kind = e.target.value; drawWork(); $(`#kinds [value="${kind}"]`).focus({ preventScroll: true }) });
 function play(p) {
-  $('#playT').textContent = p.title; $('#playU').href = p.play;
+  $('#playT').textContent = p.title; $('#playN').textContent = p.lite ? x().lite : ''; $('#playU').href = p.play;
   const f = document.createElement('iframe'); f.src = p.play; f.title = p.title; f.allow = 'fullscreen; autoplay; gamepad';
   const w = document.createElement('p'); w.textContent = x().wait; f.onload = () => w.remove();
   $('#frame').replaceChildren(w, f); $('#play').showModal();
 }
-$('#play').addEventListener('close', () => $('#frame').replaceChildren());
+$('#play').addEventListener('close', () => { if (!$('#play').open) $('#frame').replaceChildren() });
 $$('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
 
 async function loadGit() {
@@ -266,6 +338,7 @@ function setLang(l) {
   const d = l === 'ru' ? RU : EN; $$('[data-t]').forEach(e => { clearInterval(e._d); e.removeAttribute('aria-label'); e.textContent = d[e.dataset.t] });
   $('#lang').textContent = l === 'ru' ? 'EN' : 'RU'; $('#lang').setAttribute('aria-label', l === 'ru' ? 'Switch to English' : 'Переключить на русский');
   document.title = C.name + (l === 'ru' ? ': сайты, боты, парсеры и игры' : ': websites, bots, scrapers and games');
+  $('#prev').setAttribute('aria-label', x().prev); $('#next').setAttribute('aria-label', x().next);
   setBits(bits, false); drawWork(); drawLinks();
 }
 $('#lang').onclick = () => setLang(L === 'ru' ? 'en' : 'ru');

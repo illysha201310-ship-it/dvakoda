@@ -57,8 +57,14 @@
 <main>
 <section id="work">
   <div class="head"><h2 id="workH" data-t="work">Наши проекты</h2><div class="chips" id="kinds" role="radiogroup" aria-labelledby="workH"></div></div>
+  <div id="shelf" tabindex="0" role="group" aria-roledescription="carousel" aria-labelledby="workH"><div id="boxes"></div></div>
+  <div class="pick">
+    <button type="button" class="step" id="prev" aria-label="Предыдущий проект">←</button>
+    <div id="now" aria-live="polite"></div>
+    <button type="button" class="step" id="next" aria-label="Следующий проект">→</button>
+  </div>
+  <h3 class="sub" data-t="list">Весь список</h3>
   <div id="cards"></div>
-  <div id="rows"></div>
 </section>
 
 <section id="how">
@@ -102,7 +108,7 @@
   <p class="end"><button type="button" id="legalBtn" hidden>Impressum</button></p>
 </footer>
 
-<dialog id="play" aria-labelledby="playT"><div class="bar"><strong id="playT"></strong><a id="playU" target="_blank" rel="noopener" data-t="tab">В новой вкладке ↗</a><button type="button" data-close data-t="close">Закрыть</button></div><div id="frame"></div></dialog>
+<dialog id="play" aria-labelledby="playT"><div class="bar"><strong id="playT"></strong><a id="playU" target="_blank" rel="noopener" data-t="tab">В новой вкладке ↗</a><button type="button" data-close data-t="close">Закрыть</button></div><p id="playN" class="meta"></p><div id="frame"></div></dialog>
 <dialog id="legal" aria-label="Impressum"><div class="bar"><strong>Impressum</strong><button type="button" data-close data-t="close">Закрыть</button></div><pre id="legalT"></pre></dialog>
 <div id="toast" role="status"></div>
 
