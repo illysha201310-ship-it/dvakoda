@@ -59,7 +59,7 @@ window.addLang = (l, d) => {
   C.projects.forEach(p => { const v = d.p[p.slug]; if (v) { p[l] = [v[0] || p.en[0], v[1]]; p.why[l] = [v[2], v.slice(3)] } });
 };
 const ensure = l => T[l] ? Promise.resolve(l) : new Promise(ok => {
-  const s = document.createElement('script'); s.src = `lang/${l}.js?v=1`; s.onload = () => ok(T[l] ? l : 'en'); s.onerror = () => ok('en'); document.head.append(s);
+  const s = document.createElement('script'); s.src = `lang/${l}.js?v=2`; s.onload = () => ok(T[l] ? l : 'en'); s.onerror = () => ok('en'); document.head.append(s);
 });
 function guess() {
   const q = new URLSearchParams(location.search).get('lang'), k = keep.get('lang');
