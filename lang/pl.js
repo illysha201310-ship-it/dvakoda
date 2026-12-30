@@ -22,7 +22,7 @@ addLang('pl', {
     kType: 'Zadanie', kIn: 'W środku', kWhen: 'Termin', kAbout: 'Opis', hi: 'Dzień dobry! Na stronie dvakoda powstał mój pomysł.', none: 'do omówienia', sndOn: 'Dźwięk: wł.', sndOff: 'Dźwięk: wył.',
     win: 'Dostęp przyznany. Myślisz binarnie.', lose: a => `Źle, to było ${a}. Brak dostępu. Jeszcze raz: hack`, ask: (n, b) => `[${n}/4] ile to ${b} w zwykłych cyfrach?`, hackHi: 'Hack: zamień 4 liczby binarne. Wyjście: exit', noPlay: 'Co uruchomić? Na przykład: play rock', cant: 'Ten projekt tu nie działa, otwieram opis',
     linkOk: 'Link skopiowany', ideaOk: 'Link skopiowany. Nie zawiera Twojego opisu.', link: 'Link', about: 'Szczegóły', asLike: t => `Chcę coś podobnego do ${t}.`, ph: 'help lub say Anna', hey: n => `Cześć, ${n}!`, said: u => `Gotowe, spójrz na figurę.\nLink z tym słowem:\n${u}`, noSay: 'Jakie słowo? Na przykład: say Anna',
-    help: 'ls            wszystkie projekty\nplay rock     uruchom projekt\nopen radar    opis projektu\nsay Anna      słowo z cyfr\nidea          złóż pomysł\ngit           kto nad czym pracuje\nhack          minigra\nmatrix        deszcz cyfr\nsound         dźwięk\nlang          języki\n00 01 10 11   usługi\nclear         wyczyść', unknown: c => `Nie ma polecenia „${c}”. Spróbuj help`, ok: 'Otwieram…',
+    help: 'ls            wszystkie projekty\nplay rock     uruchom projekt\nopen radar    opis projektu\nsay Anna      słowo z cyfr\nidea          złóż pomysł\nhack          minigra\nmatrix        deszcz cyfr\nsound         dźwięk\nlang          języki\n00 01 10 11   usługi\nclear         wyczyść', unknown: c => `Nie ma polecenia „${c}”. Spróbuj help`, ok: 'Otwieram…',
   },
   when: ['Pilne', 'W tym miesiącu', 'Bez pośpiechu'],
   s: {

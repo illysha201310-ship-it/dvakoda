@@ -22,7 +22,7 @@ addLang('tr', {
     kType: 'İş', kIn: 'İçinde', kWhen: 'Süre', kAbout: 'Açıklama', hi: 'Merhaba! dvakoda sitesinde bir fikir oluşturdum.', none: 'konuşuruz', sndOn: 'Ses: açık', sndOff: 'Ses: kapalı',
     win: 'Erişim verildi. İkili sistemde düşünüyorsunuz.', lose: a => `Yanlış, doğrusu ${a}. Erişim reddedildi. Tekrar: hack`, ask: (n, b) => `[${n}/4] ${b} normal rakamlarla kaç eder?`, hackHi: 'Hack: 4 ikili sayıyı çevirin. Çıkış: exit', noPlay: 'Ne başlatılsın? Örneğin: play rock', cant: 'Bu proje burada çalışmıyor, açıklamasını açıyorum',
     linkOk: 'Bağlantı kopyalandı', ideaOk: 'Bağlantı kopyalandı. Açıklamanız buna dahil değil.', link: 'Bağlantı', about: 'Ayrıntılar', asLike: t => `${t} benzeri bir şey istiyorum.`, ph: 'help veya say Anna', hey: n => `Merhaba, ${n}!`, said: u => `Hazır, şekle bakın.\nBu kelimenin bağlantısı:\n${u}`, noSay: 'Hangi kelime? Örneğin: say Anna',
-    help: 'ls            tüm projeler\nplay rock     projeyi başlat\nopen radar    proje açıklaması\nsay Anna      rakamlardan kelime\nidea          fikir oluştur\ngit           kim ne yapıyor\nhack          mini oyun\nmatrix        rakam yağmuru\nsound         ses\nlang          diller\n00 01 10 11   hizmetler\nclear         temizle', unknown: c => `“${c}” diye bir komut yok. help yazın`, ok: 'Açılıyor…',
+    help: 'ls            tüm projeler\nplay rock     projeyi başlat\nopen radar    proje açıklaması\nsay Anna      rakamlardan kelime\nidea          fikir oluştur\nhack          mini oyun\nmatrix        rakam yağmuru\nsound         ses\nlang          diller\n00 01 10 11   hizmetler\nclear         temizle', unknown: c => `“${c}” diye bir komut yok. help yazın`, ok: 'Açılıyor…',
   },
   when: ['Acil', 'Bu ay', 'Acelesi yok'],
   s: {

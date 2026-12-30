@@ -3,15 +3,11 @@ window.CFG = {
   name: 'dvakoda',
 
   // Команда. Ники без @ и без ссылки. Кнопка заявки в Telegram есть у каждого, первый в списке главный.
-  // Новые публичные репозитории обоих сами появятся на сайте
   people: [
     { telegram: 'nicksttar', instagram: 'nick.ugl', github: 'nicksttar' },
     { telegram: 'WinSorry888', instagram: 'o.pravda.l', github: 'illysha201310-ship-it' },
   ],
   email: 'illysha201310@gmail.com',
-
-  // Репозитории, которые не показывать
-  hide: ['dvakoda', 'nicksttar', 'nicksttar.github.io'],
 
   // «От» в евро. null = цена на сайте не показывается
   // Языки в меню, по порядку. Переводы лежат в lang/. Русский и английский встроены в сайт.
@@ -27,7 +23,7 @@ window.CFG = {
   // slug = адрес разбора (#p=slug), why = задача и три факта, like = что выбрать в «Соберите идею» по кнопке «Хочу похожее».
   // off: true прячет проект с сайта. Чтобы вернуть, удалите эту пометку.
   projects: [
-    { slug: 'wave', like: ['11', [1]],
+    { off: true, slug: 'wave', like: ['11', [1]],
       why: { ru: ["Сделать 3D-игру, которая открывается по ссылке, без установки.", ["Остров, по которому можно ходить, плавать и нырять", "Волны разной высоты, трюки и их оценка", "Свою доску можно собрать самому"]],
         en: ["Make a 3D game that opens from a link, with nothing to install.", ["An island to walk, swim and dive around", "Waves of different heights, tricks and scoring", "You can build your own board"]] },
       repo: 'illysha201310-ship-it/ninth-wave-surf', kind: 'game', img: 'img/wave.webp?v=2', play: 'https://illysha201310-ship-it.github.io/ninth-wave-surf/',
